@@ -1,3 +1,7 @@
+relationship 'Contratos por Janela'
+	fromColumn: fContratos.'Posição na Fachada'
+	toColumn: dFachada.'Posição'
+
 relationship 'Contratos por Fornecedor'
 	fromColumn: fContratos.'Código Fornecedor'
 	toColumn: dFornecedores.'Código Fornecedor'

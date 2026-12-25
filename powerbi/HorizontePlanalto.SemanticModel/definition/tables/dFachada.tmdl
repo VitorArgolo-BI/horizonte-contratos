@@ -1,0 +1,17 @@
+/// Colunas de janelas do gráfico de fachada: 3 por obra e 1 vão entre os prédios.
+table dFachada
+
+	column 'Posição'
+		dataType: int64
+		isKey
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Posição
+
+	partition dFachada = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(type table [Posição = Int64.Type], List.Transform({1..31}, each {_}))
+				in
+				    Fonte

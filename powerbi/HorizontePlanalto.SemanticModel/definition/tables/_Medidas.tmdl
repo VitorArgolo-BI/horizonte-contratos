@@ -169,6 +169,145 @@ table _Medidas
 		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
 		displayFolder: 4 Aditivos
 
+	/// Soma dos aditivos sobre o valor original.
+	measure 'Acréscimo por Contrato %' =
+			DIVIDE ( SUM ( fContratos[Acréscimo] ), SUM ( fContratos[Valor Original] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4 Aditivos
+
+	/// Maior acréscimo feito em um único aditivo, sobre o valor original do contrato.
+	measure 'Maior Aditivo Individual %' =
+			MAX ( fContratos[Maior Aditivo %] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4 Aditivos
+
+	/// Quanto falta pagar nos contratos de prioridade alta.
+	measure 'Saldo Prioridade Alta' =
+			CALCULATE (
+			    SUM ( fContratos[Saldo] ),
+			    fContratos[Status] = "Ativo",
+			    fContratos[Prioridade] = "Alta"
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 1 Contratos
+
+	/// Conferência documental nas obras de GO.
+	measure '% Conferido GO' =
+			CALCULATE (
+			    [% Conferido],
+			    KEEPFILTERS ( dObras[UF da Obra] = "GO" )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Pagamentos
+
+	/// Conferência documental nas obras de DF.
+	measure '% Conferido DF' =
+			CALCULATE (
+			    [% Conferido],
+			    KEEPFILTERS ( dObras[UF da Obra] = "DF" )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Pagamentos
+
+	/// Marca abril de 2026, mês em que a conferência caiu nas obras do DF.
+	measure 'Queda da Conferência' =
+			IF (
+			    SELECTEDVALUE ( dCalendario[Mês Ordem] ) = 202604,
+			    [% Conferido DF]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Pagamentos
+
+	/// Dica de tela da fachada: código do contrato.
+	measure 'Contrato da Janela' =
+			SELECTEDVALUE ( fContratos[Contrato] )
+		displayFolder: 5 Aparência
+
+	/// Dica de tela da fachada: fornecedor do contrato.
+	measure 'Fornecedor da Janela' =
+			LOOKUPVALUE (
+			    dFornecedores[Fornecedor],
+			    dFornecedores[Código Fornecedor], SELECTEDVALUE ( fContratos[Código Fornecedor] )
+			)
+		displayFolder: 5 Aparência
+
+	/// Contratos com pendência sobre o total da obra.
+	measure 'Texto da Obra' =
+			([Contratos com Pendência] + 0) & " de " & ([Contratos Ativos] + 0)
+		displayFolder: 5 Aparência
+
+	/// Texto de apoio do cartão Com pendência.
+	measure 'Texto Pendência' =
+			"de " & [Contratos Ativos] & " ativos (" & FORMAT ( [% com Pendência], "0%", "pt-BR" ) & ")"
+		displayFolder: 5 Aparência
+
+	/// Texto de apoio do cartão Valor com pendência.
+	measure 'Texto Valor' =
+			"de R$ " & FORMAT ( [Valor dos Contratos] / 1000000, "0.0", "pt-BR" ) & " mi"
+		displayFolder: 5 Aparência
+
+	/// Texto de apoio do cartão Prioridade alta.
+	measure 'Texto Prioridade' =
+			"R$ " & FORMAT ( [Saldo Prioridade Alta] / 1000000, "0.0", "pt-BR" ) & " mi a pagar"
+		displayFolder: 5 Aparência
+
+	/// Texto de apoio do cartão Certidões a cobrar.
+	measure 'Texto Certidões' =
+			"de " & [Certidões Exigidas] & " exigidas"
+		displayFolder: 5 Aparência
+
+	/// Texto de apoio do cartão Pago irregular.
+	measure 'Texto Pago' =
+			FORMAT ( [% Pago Irregular], "0.0%", "pt-BR" ) & " do total pago"
+		displayFolder: 5 Aparência
+
+	/// Quantidade de pagamentos por extenso.
+	measure 'Texto Pagamentos' =
+			[Pagamentos] & " pagamentos"
+		displayFolder: 5 Aparência
+
+	/// Cinza-claro antes de abril de 2026. Depois, cobre para o DF e aço para Goiás.
+	measure 'Cor do Período' =
+			IF (
+			    SELECTEDVALUE ( dCalendario[Período] ) = "Até mar/26", "#C3CBD1",
+			    IF ( SELECTEDVALUE ( dObras[UF da Obra] ) = "DF", "#B5602F", "#5E7282" )
+			)
+		displayFolder: 5 Aparência
+
+	/// Cobre para o tipo mais comum.
+	measure 'Cor da Pendência' =
+			IF (
+			    [Contratos por Tipo de Pendência]
+			        = MAXX ( ALL ( dPendencias ), [Contratos por Tipo de Pendência] ),
+			    "#B5602F", "#5E7282"
+			)
+		displayFolder: 5 Aparência
+
+	/// Fundo da coluna Prioridade.
+	measure 'Cor da Prioridade' =
+			SWITCH (
+			    SELECTEDVALUE ( fContratos[Prioridade] ),
+			    "Alta", "#8E3B14",
+			    "Média", "#F3D3BA",
+			    "#FFFFFF"
+			)
+		displayFolder: 5 Aparência
+
+	/// Texto legível sobre o fundo da prioridade.
+	measure 'Cor do Texto da Prioridade' =
+			IF ( SELECTEDVALUE ( fContratos[Prioridade] ) = "Alta", "#FFFFFF", "#1F2428" )
+		displayFolder: 5 Aparência
+
+	/// Fundo da coluna Situação nas certidões a cobrar.
+	measure 'Cor da Certidão' =
+			IF ( SELECTEDVALUE ( fExigencias[Situação] ) = "Ausente", "#8E3B14", "#F3D3BA" )
+		displayFolder: 5 Aparência
+
+	/// Texto legível sobre o fundo da situação.
+	measure 'Cor do Texto da Certidão' =
+			IF ( SELECTEDVALUE ( fExigencias[Situação] ) = "Ausente", "#FFFFFF", "#1F2428" )
+		displayFolder: 5 Aparência
+
 	column Auxiliar
 		dataType: string
 		isHidden

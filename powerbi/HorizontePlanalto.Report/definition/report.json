@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "HorizontePlanalto-5b2d8c31.json",
+      "name": "HorizontePlanalto-9e4c1d70.json",
       "reportVersionAtImport": {
         "visual": "2.11.0",
         "report": "3.4.0",
@@ -37,9 +37,29 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "HorizontePlanalto-5b2d8c31.json",
-          "path": "HorizontePlanalto-5b2d8c31.json",
+          "name": "HorizontePlanalto-9e4c1d70.json",
+          "path": "HorizontePlanalto-9e4c1d70.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "fundo-visao-executiva-188822476509508.png",
+          "path": "fundo-visao-executiva-188822476509508.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo-certidoes-pagamentos-258255714092782.png",
+          "path": "fundo-certidoes-pagamentos-258255714092782.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo-aditivos-prazos-28690359622356.png",
+          "path": "fundo-aditivos-prazos-28690359622356.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo-fila-prioridade-164080992279308.png",
+          "path": "fundo-fila-prioridade-164080992279308.png",
+          "type": "Image"
         }
       ]
     }

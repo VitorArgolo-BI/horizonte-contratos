@@ -4,7 +4,7 @@
 
 Análise de contratos de suprimentos da Construtora Horizonte Planalto, uma empresa fictícia de Goiânia com 8 obras em Goiás e no Distrito Federal: 240 contratos, 98 fornecedores, 4 mil certidões e R$ 99,5 milhões em pagamentos, de 2024 a novembro de 2026. Empresas, CNPJs e dados são fictícios, e qualquer semelhança é coincidência.
 
-![Contratos ativos por tipo de pendência](imagens/01-pendencias-por-tipo.png)
+![Prévia da página Visão executiva do painel](imagens/painel-1-visao-executiva.png)
 
 ## O problema
 
@@ -31,6 +31,8 @@ A empresa exige 5 certidões de cada fornecedor (Federal, FGTS, Trabalhista, Est
 
 Um contrato pode ter mais de uma pendência, por isso as linhas não somam 43.
 
+![Contratos ativos por tipo de pendência](imagens/01-pendencias-por-tipo.png)
+
 - **O controle enfraqueceu nas obras do DF.** Até março de 2026, 88% dos pagamentos passavam por conferência documental. Desde abril, são 33%. O valor pago a fornecedor irregular subiu de 3,3% para 9,4%, enquanto em Goiás caiu de 8,7% para 4,8%.
 - **Sem conferência, 1 em cada 5 pagamentos saiu irregular.** No DF, desde abril, foram 19,8% dos pagamentos sem conferência, contra 1,2% dos conferidos.
 - **R$ 7,1 milhões foram pagos com alguma certidão vencida ou ausente**, 7,2% do total do período.
@@ -42,6 +44,18 @@ Um contrato pode ter mais de uma pendência, por isso as linhas não somam 43.
 ![Pagamentos irregulares com e sem conferência](imagens/03-efeito-da-conferencia.png)
 
 ![Soma dos aditivos por contrato](imagens/04-aditivos.png)
+
+## O painel
+
+O painel tem 4 páginas. A primeira, no início deste README, desenha cada obra como um prédio em que cada janela é um contrato ativo. As outras três:
+
+![Prévia da página Certidões e pagamentos do painel](imagens/painel-2-certidoes-e-pagamentos.png)
+
+![Prévia da página Aditivos e prazos do painel](imagens/painel-3-aditivos-e-prazos.png)
+
+![Prévia da página Fila de prioridade do painel](imagens/painel-4-fila-de-prioridade.png)
+
+As imagens do painel são prévias do layout, montadas com os números deste projeto. Não são capturas do Power BI Desktop, onde fontes e espaçamentos podem variar um pouco.
 
 ## Recomendações
 
@@ -61,7 +75,7 @@ Os valores mostram exposição a risco, e não economia: o serviço pode ter sid
 2. **Consultas (SQL):** 8 perguntas de negócio em SQLite, com funções de data, CASE, subconsultas com EXISTS, CROSS JOIN, CTE e função de janela.
 3. **Análise (Python):** a situação de cada fornecedor foi reconstruída no dia de cada pagamento. O script de conferência compara SQL e pandas e para se houver diferença.
 4. **Rotina de controle (Excel):** planilha com fórmulas que recalcula prazos e prioridades quando a data-base muda.
-5. **Modelo e painel (Power BI):** 4 tabelas de fatos e um quadro de exigências, ligados a dimensões compartilhadas, com 21 medidas DAX e 4 páginas.
+5. **Modelo e painel (Power BI):** 4 tabelas de fatos e um quadro de exigências, ligados a dimensões compartilhadas, com 42 medidas DAX e 4 páginas.
 
 ### Regras adotadas
 
@@ -83,7 +97,7 @@ excel/           controle documental com fórmulas
 powerbi/         projeto do Power BI (.pbip), com modelo e relatório em texto
 scripts/         geração da base, limpeza, análise, planilha, gráficos e conferência
 docs/            números de conferência entre SQL, Python e Power BI
-imagens/         gráficos deste README
+imagens/         gráficos e prévias do painel usados neste README
 ```
 
 ## Como abrir o painel

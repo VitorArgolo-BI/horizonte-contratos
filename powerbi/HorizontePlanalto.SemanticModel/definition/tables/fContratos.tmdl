@@ -149,6 +149,65 @@ table fContratos
 		dataType: string
 		summarizeBy: none
 
+	/// Maior acréscimo de um único aditivo sobre o valor original.
+	column 'Maior Aditivo %' =
+			VAR Codigo = fContratos[Contrato]
+			RETURN
+			    DIVIDE (
+			        MAXX ( FILTER ( fAditivos, fAditivos[Contrato] = Codigo ), fAditivos[Valor do Acréscimo] ),
+			        fContratos[Valor Original]
+			    ) + 0
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		summarizeBy: none
+
+	/// Posição do contrato na obra, da maior prioridade para a menor, a partir de zero.
+	column 'Ordem na Obra' =
+			VAR Obra = fContratos[Código Obra]
+			VAR Peso =
+			    SWITCH ( fContratos[Prioridade], "Alta", 3, "Média", 2, 1 ) * 1000000000 + fContratos[Saldo]
+			RETURN
+			    IF (
+			        fContratos[Status] = "Ativo",
+			        COUNTROWS (
+			            FILTER (
+			                fContratos,
+			                fContratos[Código Obra] = Obra
+			                    && fContratos[Status] = "Ativo"
+			                    && SWITCH ( fContratos[Prioridade], "Alta", 3, "Média", 2, 1 ) * 1000000000 + fContratos[Saldo] > Peso
+			            )
+			        ) + 0
+			    )
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+
+	/// Coluna de janelas em que o contrato aparece. Encerrados ficam no vão entre prédios e não são desenhados.
+	column 'Posição na Fachada' =
+			VAR Predio = VALUE ( RIGHT ( fContratos[Código Obra], 1 ) ) - 1
+			RETURN
+			    IF (
+			        fContratos[Status] = "Ativo",
+			        Predio * 4 + MOD ( fContratos[Ordem na Obra], 3 ) + 1,
+			        4
+			    )
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+
+	/// Andar e prioridade: define a altura e a cor da janela.
+	column Janela =
+			VAR Obra = fContratos[Código Obra]
+			VAR Total =
+			    COUNTROWS (
+			        FILTER ( fContratos, fContratos[Código Obra] = Obra && fContratos[Status] = "Ativo" )
+			    )
+			VAR Andar = ROUNDUP ( Total / 3, 0 ) - INT ( fContratos[Ordem na Obra] / 3 )
+			RETURN
+			    IF ( fContratos[Status] = "Ativo", Andar & " " & fContratos[Prioridade], "Encerrado" )
+		dataType: string
+		summarizeBy: none
+
 	partition fContratos = m
 		mode: import
 		source =

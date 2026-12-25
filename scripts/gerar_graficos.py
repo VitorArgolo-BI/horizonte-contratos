@@ -16,13 +16,14 @@ from analise import RAIZ, carregar, contratos_ativos, pagamentos_avaliados
 
 IMAGENS = RAIZ / "imagens"
 IMAGENS.mkdir(exist_ok=True)
-AZUL, LARANJA, CINZA, TEXTO, APOIO = "#257DE0", "#F47230", "#A3A3A3", "#191919", "#5F5F5F"
+# Mesmas cores do painel: cobre para o alerta, cinza-aço para o restante
+COBRE, COBRE_CLARO, ACO, CINZA, TEXTO, APOIO = "#B5602F", "#E9C3A8", "#5E7282", "#8A98A3", "#1F2428", "#59636C"
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 
 plt.rcParams.update({
     "font.size": 11, "text.color": TEXTO, "axes.labelcolor": APOIO, "xtick.color": APOIO, "ytick.color": APOIO,
-    "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#CFCFCF",
-    "axes.grid": True, "grid.color": "#ECECEC", "axes.axisbelow": True,
+    "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#C3CBD1",
+    "axes.grid": True, "grid.color": "#ECEDEE", "axes.axisbelow": True,
 })
 pct = FuncFormatter(lambda x, _: f"{x:.0f}%")
 
@@ -46,7 +47,7 @@ nomes = {"p_certidao": "Certidão vencida ou ausente", "p_prazo": "Prazo vencido
          "p_aditivo": "Aditivos acima de 25%", "p_cadastro": "Fornecedor com cadastro irregular"}
 qtd = contratos[list(nomes)].sum().sort_values()
 fig, ax = plt.subplots(figsize=(9, 3.8), layout="constrained")
-barras = ax.barh([nomes[i] for i in qtd.index], qtd, color=AZUL, height=0.6)
+barras = ax.barh([nomes[i] for i in qtd.index], qtd, color=[ACO] * (len(qtd) - 1) + [COBRE], height=0.6)
 valores = [contratos.loc[contratos[i], "valor_atual"].sum() / 1e6 for i in qtd.index]
 ax.bar_label(barras, [f"{n:.0f} contratos, R$ {br(v)} mi" for n, v in zip(qtd, valores)], padding=5)
 ax.set_xlim(0, 23)
@@ -61,7 +62,7 @@ p["mes"] = p["data_pagamento"].dt.to_period("M")
 taxa = 100 * p.pivot_table(index="mes", columns="uf", values="conferido", aggfunc="mean")
 fig, ax = plt.subplots(figsize=(9, 4.3), layout="constrained")
 x = [f"{MESES[m.month - 1]}\n{m.year}" if m.month in (1, 7) else MESES[m.month - 1] for m in taxa.index]
-for uf, cor in [("GO", CINZA), ("DF", LARANJA)]:
+for uf, cor in [("GO", CINZA), ("DF", COBRE)]:
     ax.plot(range(len(x)), taxa[uf], color=cor, lw=2, marker="o", ms=6)
     ax.annotate(f"Obras {uf}\n{br(taxa[uf].iloc[-1], 0)}%", (len(x) - 1, taxa[uf].iloc[-1]), xytext=(12, 0), textcoords="offset points", va="center")
 ax.axvline(8.5, color=APOIO, lw=1, ls=":")
@@ -77,7 +78,7 @@ d = pagamentos[(pagamentos["uf"] == "DF") & (pagamentos["data_pagamento"] >= "20
 g = 100 * d.groupby("conferido")["irregular"].mean()
 n = d.groupby("conferido").size()
 fig, ax = plt.subplots(figsize=(9, 3), layout="constrained")
-barras = ax.barh([f"Com conferência\n({n[True]} pagamentos)", f"Sem conferência\n({n[False]} pagamentos)"], [g[True], g[False]], color=[AZUL, LARANJA], height=0.55)
+barras = ax.barh([f"Com conferência\n({n[True]} pagamentos)", f"Sem conferência\n({n[False]} pagamentos)"], [g[True], g[False]], color=[ACO, COBRE], height=0.55)
 ax.bar_label(barras, [f"{br(v)}%" for v in (g[True], g[False])], padding=5)
 ax.set_xlim(0, 24)
 ax.xaxis.set_major_formatter(pct)
@@ -90,10 +91,10 @@ a = base["aditivos"].merge(base["contratos"][["cod_contrato", "valor_original"]]
 a["pct"] = 100 * a["valor_acrescimo"] / a["valor_original"]
 s = a.groupby("cod_contrato")["pct"].agg(["max", "sum"]).query("sum > 25").sort_values("sum")
 fig, ax = plt.subplots(figsize=(9, 5.6), layout="constrained")
-ax.barh(s.index, s["sum"], color="#BBD7F7", height=0.65, label="Soma dos aditivos")
-ax.barh(s.index, s["max"], color=AZUL, height=0.65, label="Maior aditivo individual")
-ax.axvline(25, color=LARANJA, lw=2)
-ax.text(25.6, -0.9, "Limite de 25%", color="#B8460F", va="center")
+ax.barh(s.index, s["sum"], color=COBRE_CLARO, height=0.65, label="Soma dos aditivos")
+ax.barh(s.index, s["max"], color=COBRE, height=0.65, label="Maior aditivo individual")
+ax.axvline(25, color=TEXTO, lw=1.5, ls="--")
+ax.text(25.6, -0.9, "Limite de 25%", color=TEXTO, va="center")
 ax.set_ylim(-1.4, len(s) - 0.4)
 ax.legend(frameon=False, loc="lower right")
 ax.grid(axis="y", visible=False)

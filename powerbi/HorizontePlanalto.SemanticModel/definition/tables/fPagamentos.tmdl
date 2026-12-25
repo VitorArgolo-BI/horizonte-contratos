@@ -1,0 +1,79 @@
+/// Um pagamento por linha, com a situação do fornecedor no dia do pagamento.
+table fPagamentos
+
+	column 'ID Pagamento'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ID Pagamento
+
+	column Contrato
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Contrato
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Data
+
+	column 'Valor Pago'
+		dataType: double
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		summarizeBy: sum
+		sourceColumn: Valor Pago
+
+	column 'Conferência'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Conferência
+
+	column 'Código Fornecedor'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Código Fornecedor
+
+	column 'Código Obra'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Código Obra
+
+	column 'Após o Fim'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Após o Fim
+
+	/// Sim quando faltava ao menos um dos 5 tipos de certidão válido no dia do pagamento.
+	column 'Irregular no Pagamento' =
+			VAR Fornecedor = fPagamentos[Código Fornecedor]
+			VAR Dia = fPagamentos[Data]
+			VAR CertidoesValidas =
+			    FILTER (
+			        fCertidoes,
+			        fCertidoes[Código Fornecedor] = Fornecedor
+			            && fCertidoes[Emissão] <= Dia
+			            && fCertidoes[Validade] >= Dia
+			    )
+			VAR TiposValidos =
+			    COUNTROWS ( DISTINCT ( SELECTCOLUMNS ( CertidoesValidas, "Tipo", fCertidoes[Certidão] ) ) )
+			RETURN
+			    IF ( TiposValidos + 0 < 5, "Sim", "Não" )
+		dataType: string
+		summarizeBy: none
+
+	partition fPagamentos = m
+		mode: import
+		source =
+				let
+				    UneContrato = Table.NestedJoin(PagamentosTratados, {"cod_contrato"}, ContratosTratados, {"cod_contrato"}, "Contr", JoinKind.LeftOuter),
+				    ComContrato = Table.ExpandTableColumn(UneContrato, "Contr", {"cod_fornecedor", "cod_obra", "fim_atual"}),
+				    AposFim = Table.AddColumn(ComContrato, "Após o Fim", each if [data_pagamento] > [fim_atual] then "Sim" else "Não", type text),
+				    SemAuxiliar = Table.RemoveColumns(AposFim, {"fim_atual"}),
+				    NomesAmigaveis = Table.RenameColumns(SemAuxiliar, {
+				        {"id_pagamento", "ID Pagamento"}, {"cod_contrato", "Contrato"}, {"data_pagamento", "Data"}, {"valor_pago", "Valor Pago"},
+				        {"conferencia_documental", "Conferência"}, {"cod_fornecedor", "Código Fornecedor"}, {"cod_obra", "Código Obra"}})
+				in
+				    NomesAmigaveis

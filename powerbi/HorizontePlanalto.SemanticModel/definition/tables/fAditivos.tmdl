@@ -1,0 +1,72 @@
+/// Um aditivo por linha.
+table fAditivos
+
+	column 'ID Aditivo'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ID Aditivo
+
+	column Contrato
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Contrato
+
+	column 'Número'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Número
+
+	column Tipo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Tipo
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Data
+
+	column 'Valor do Acréscimo'
+		dataType: double
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		summarizeBy: sum
+		sourceColumn: Valor do Acréscimo
+
+	column 'Novo Fim'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Novo Fim
+
+	column Aprovador
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Aprovador
+
+	column 'Código Fornecedor'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Código Fornecedor
+
+	column 'Código Obra'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Código Obra
+
+	partition fAditivos = m
+		mode: import
+		source =
+				let
+				    UneContrato = Table.NestedJoin(AditivosTratados, {"cod_contrato"}, ContratosTratados, {"cod_contrato"}, "Contr", JoinKind.LeftOuter),
+				    ComContrato = Table.ExpandTableColumn(UneContrato, "Contr", {"cod_fornecedor", "cod_obra"}),
+				    NomesAmigaveis = Table.RenameColumns(ComContrato, {
+				        {"id_aditivo", "ID Aditivo"}, {"cod_contrato", "Contrato"}, {"numero_aditivo", "Número"}, {"tipo_aditivo", "Tipo"},
+				        {"data_assinatura", "Data"}, {"valor_acrescimo", "Valor do Acréscimo"}, {"nova_data_fim", "Novo Fim"}, {"aprovador", "Aprovador"},
+				        {"cod_fornecedor", "Código Fornecedor"}, {"cod_obra", "Código Obra"}})
+				in
+				    NomesAmigaveis

@@ -1,0 +1,5 @@
+* text=auto
+*.db binary
+*.xlsx binary
+*.png binary
+*.csv text eol=lf

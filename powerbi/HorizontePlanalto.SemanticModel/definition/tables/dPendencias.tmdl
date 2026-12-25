@@ -1,0 +1,15 @@
+/// Lista dos 4 tipos de pendência, usada só como eixo de gráfico.
+table dPendencias
+
+	column 'Pendência'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Pendência
+
+	partition dPendencias = m
+		mode: import
+		source =
+				let
+				    Lista = #table(type table [Pendência = text], {{"Certidão vencida ou ausente"}, {"Prazo vencido"}, {"Aditivos acima do limite"}, {"Cadastro irregular"}})
+				in
+				    Lista

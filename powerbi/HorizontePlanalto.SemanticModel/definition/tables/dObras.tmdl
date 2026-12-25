@@ -1,0 +1,40 @@
+/// Cadastro das 8 obras.
+table dObras
+
+	column 'Código Obra'
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: Código Obra
+
+	column Obra
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Obra
+
+	column 'Cidade da Obra'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Cidade da Obra
+
+	column 'UF da Obra'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: UF da Obra
+
+	column 'Início da Obra'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Início da Obra
+
+	partition dObras = m
+		mode: import
+		source =
+				let
+				    Fonte = fnLerCsv("obras.csv"),
+				    Datas = Table.TransformColumns(Fonte, {{"data_inicio", fnDataIso, type nullable date}}),
+				    NomesAmigaveis = Table.RenameColumns(Datas, {
+				        {"cod_obra", "Código Obra"}, {"nome_obra", "Obra"}, {"cidade", "Cidade da Obra"}, {"uf", "UF da Obra"}, {"data_inicio", "Início da Obra"}})
+				in
+				    NomesAmigaveis

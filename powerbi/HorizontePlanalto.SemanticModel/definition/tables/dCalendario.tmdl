@@ -1,0 +1,54 @@
+/// Um dia por linha, de 01/01/2024 a 31/12/2026.
+table dCalendario
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Data
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Ano
+
+	column 'Mês Ordem'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Mês Ordem
+
+	column 'Mês'
+		dataType: string
+		sortByColumn: 'Mês Ordem'
+		summarizeBy: none
+		sourceColumn: Mês
+
+	column Trimestre
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+	column 'Período'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Período
+
+	partition dCalendario = m
+		mode: import
+		source =
+				let
+				    Dias = List.Dates(#date(2024, 1, 1), 1096, #duration(1, 0, 0, 0)),
+				    Tabela = Table.FromList(Dias, Splitter.SplitByNothing(), type table [Data = date]),
+				    Ano = Table.AddColumn(Tabela, "Ano", each Date.Year([Data]), Int64.Type),
+				    Ordem = Table.AddColumn(Ano, "Mês Ordem", each Date.Year([Data]) * 100 + Date.Month([Data]), Int64.Type),
+				    Mes = Table.AddColumn(Ordem, "Mês", each {"jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"}{Date.Month([Data]) - 1} & "/" & Text.End(Text.From([Ano]), 2), type text),
+				    Trimestre = Table.AddColumn(Mes, "Trimestre", each Text.From([Ano]) & " T" & Text.From(Date.QuarterOfYear([Data])), type text),
+				    // Abril de 2026 é o mês em que a taxa de conferência cai nas obras do DF
+				    Periodo = Table.AddColumn(Trimestre, "Período", each if [Data] < #date(2026, 4, 1) then "Até mar/26" else "Desde abr/26", type text)
+				in
+				    Periodo

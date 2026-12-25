@@ -1,0 +1,241 @@
+﻿cod_contrato;cod_fornecedor;cod_obra;objeto;data_assinatura;data_inicio;data_fim_original;valor_original;status
+CT-2024-001;F068;OB01;Locação de equipamentos;2024-01-24;2024-02-01;2025-02-25;274400,0;Encerrado
+CT-2024-002;F036;OB01;Instalações hidrossanitárias;2024-02-19;2024-02-23;2025-05-18;457100,0;Encerrado
+CT-2024-003;F070;OB01;Fornecimento de concreto e aço;2024-02-28;2024-03-03;2025-05-27;322000,0;Encerrado
+CT-2024-004;F024;OB02;Alvenaria, reboco e revestimento;2024-03-24;2024-04-06;2025-10-28;429400,0;Encerrado
+CT-2024-005;F089;OB01;Projetos, ensaios e laudos;2024-03-25;2024-04-12;2025-06-06;82000,0;Encerrado
+CT-2024-006;F054;OB02;Execução de fundações e estrutura;2024-04-07;2024-04-11;2024-10-08;2003700,0;Encerrado
+CT-2024-007;F032;OB01;Instalações elétricas;2024-04-17;2024-04-22;2025-08-15;597200,0;Encerrado
+CT-2024-008;F011;OB01;Instalações elétricas;2024-05-08;2024-05-26;2025-11-17;217300,0;Encerrado
+CT-2024-009;F056;OB01;Execução de fundações e estrutura;2024-05-08;2024-05-17;2025-08-10;1632600,0;Encerrado
+CT-2024-010;F066;OB01;Instalações hidrossanitárias;2024-06-07;2024-06-19;2026-02-09;553800,0;Encerrado
+CT-2024-011;F095;OB03;Fornecimento de concreto e aço;2024-06-27;2024-07-12;2025-07-07;1343500,0;Encerrado
+CT-2024-012;F059;OB03;Projetos, ensaios e laudos;2024-07-15;2024-07-22;2025-09-15;93800,0;Encerrado
+CT-2024-013;F056;OB02;Execução de fundações e estrutura;2024-07-16;2024-07-31;2025-03-28;1985000,0;Encerrado
+CT-2024-014;F012;OB01;Fornecimento de concreto e aço;2024-08-02;2024-08-05;2025-11-28;1417800,0;Encerrado
+CT-2024-015;F015;OB01;Instalações hidrossanitárias;2024-08-24;2024-08-28;2025-12-21;773900,0;Encerrado
+CT-2024-016;F064;OB04;Instalações hidrossanitárias;2024-09-05;2024-09-12;2026-03-06;422900,0;Encerrado
+CT-2024-017;F046;OB04;Fornecimento de concreto e aço;2024-09-05;2024-09-23;2025-03-22;1581600,0;Encerrado
+CT-2024-018;F057;OB01;Fornecimento de concreto e aço;2024-09-07;2024-09-21;2026-04-14;302700,0;Encerrado
+CT-2024-019;F002;OB06;Instalações elétricas;2024-09-13;2024-10-01;2025-08-27;646500,0;Encerrado
+CT-2024-020;F036;OB01;Instalações hidrossanitárias;2024-09-15;2024-09-25;2025-10-20;218800,0;Encerrado
+CT-2024-021;F011;OB02;Instalações elétricas;2024-09-19;2024-10-06;2026-03-30;502300,0;Encerrado
+CT-2024-022;F042;OB04;Execução de fundações e estrutura;2024-09-24;2024-10-09;2025-09-04;515900,0;Encerrado
+CT-2024-023;F007;OB03;Locação de equipamentos;2024-09-25;2024-09-28;2026-05-21;73300,0;Ativo
+CT-2024-024;F026;OB04;Instalações elétricas;2024-10-07;2024-10-15;2025-06-12;789800,0;Encerrado
+CT-2024-025;F003;OB04;Projetos, ensaios e laudos;2024-10-08;2024-10-19;2025-10-14;151500,0;Encerrado
+CT-2024-026;F001;OB02;Locação de equipamentos;2024-10-10;2024-10-26;2025-07-23;306100,0;Encerrado
+CT-2024-027;F098;OB06;Instalações hidrossanitárias;2024-10-16;2024-10-24;2026-02-16;449400,0;Encerrado
+CT-2024-028;F056;OB02;Execução de fundações e estrutura;2024-10-20;2024-11-01;2025-09-27;665000,0;Encerrado
+CT-2024-029;F004;OB03;Alvenaria, reboco e revestimento;2024-10-26;2024-10-31;2025-09-26;324100,0;Encerrado
+CT-2024-030;F010;OB01;Execução de fundações e estrutura;2024-10-28;2024-11-09;2026-01-03;1455100,0;Encerrado
+CT-2024-031;F032;OB02;Instalações elétricas;2024-11-13;2024-11-29;2026-03-24;560200,0;Encerrado
+CT-2024-032;F024;OB01;Alvenaria, reboco e revestimento;2024-11-30;2024-12-19;2025-06-17;324500,0;Encerrado
+CT-2024-033;F028;OB06;Fornecimento de concreto e aço;2024-12-02;2024-12-18;2026-03-13;579100,0;Encerrado
+CT-2024-034;F026;OB04;Instalações elétricas;2024-12-07;2024-12-19;2026-07-12;742400,0;Ativo
+CT-2024-035;F059;OB03;Projetos, ensaios e laudos;2024-12-14;2024-12-24;2026-06-17;76700,0;Encerrado
+CT-2024-036;F063;OB01;Instalações hidrossanitárias;2024-12-17;2024-12-22;2025-11-17;203900,0;Encerrado
+CT-2024-037;F081;OB06;Instalações elétricas;2024-12-22;2024-12-26;2026-04-20;702400,0;Encerrado
+CT-2024-038;F060;OB03;Locação de equipamentos;2024-12-25;2025-01-10;2026-03-06;140800,0;Ativo
+CT-2024-039;F053;OB01;Instalações elétricas;2024-12-27;2025-01-01;2025-10-28;501800,0;Encerrado
+CT-2024-040;F074;OB02;Projetos, ensaios e laudos;2024-12-28;2025-01-08;2026-08-31;257800,0;Ativo
+CT-2024-041;F069;OB06;Projetos, ensaios e laudos;2024-12-30;2025-01-16;2026-09-08;185000,0;Encerrado
+CT-2025-042;F096;OB02;Alvenaria, reboco e revestimento;2025-01-03;2025-01-18;2025-09-15;557000,0;Encerrado
+CT-2025-043;F063;OB03;Instalações hidrossanitárias;2025-01-07;2025-01-23;2026-02-17;384400,0;Encerrado
+CT-2025-044;F094;OB01;Locação de equipamentos;2025-01-15;2025-01-20;2025-10-17;107800,0;Encerrado
+CT-2025-045;F006;OB04;Fornecimento de concreto e aço;2025-01-15;2025-01-29;2025-09-26;1263600,0;Encerrado
+CT-2025-046;F024;OB01;Alvenaria, reboco e revestimento;2025-01-20;2025-01-25;2026-07-19;280400,0;Encerrado
+CT-2025-047;F038;OB04;Instalações elétricas;2025-01-22;2025-02-07;2025-08-06;215100,0;Encerrado
+CT-2025-048;F012;OB01;Fornecimento de concreto e aço;2025-01-27;2025-02-07;2026-06-02;663500,0;Encerrado
+CT-2025-049;F055;OB03;Fornecimento de concreto e aço;2025-02-03;2025-02-18;2026-04-14;583000,0;Encerrado
+CT-2025-050;F079;OB05;Locação de equipamentos;2025-02-08;2025-02-19;2025-09-17;213600,0;Encerrado
+CT-2025-051;F083;OB04;Execução de fundações e estrutura;2025-02-10;2025-02-18;2026-03-15;1675500,0;Ativo
+CT-2025-052;F022;OB01;Fornecimento de concreto e aço;2025-02-10;2025-02-23;2025-08-22;306200,0;Encerrado
+CT-2025-053;F060;OB04;Locação de equipamentos;2025-02-13;2025-02-24;2026-02-19;111300,0;Encerrado
+CT-2025-054;F002;OB07;Instalações elétricas;2025-02-14;2025-02-23;2026-06-18;317900,0;Ativo
+CT-2025-055;F007;OB05;Locação de equipamentos;2025-02-17;2025-03-08;2026-07-01;72700,0;Ativo
+CT-2025-056;F080;OB01;Projetos, ensaios e laudos;2025-02-18;2025-03-04;2026-06-27;170400,0;Ativo
+CT-2025-057;F016;OB05;Execução de fundações e estrutura;2025-02-21;2025-03-02;2025-09-28;2266900,0;Encerrado
+CT-2025-058;F068;OB02;Locação de equipamentos;2025-02-22;2025-03-05;2026-03-30;80400,0;Encerrado
+CT-2025-059;F002;OB06;Instalações elétricas;2025-02-23;2025-03-05;2026-04-29;348200,0;Encerrado
+CT-2025-060;F017;OB05;Alvenaria, reboco e revestimento;2025-03-01;2025-03-07;2026-05-31;245700,0;Encerrado
+CT-2025-061;F015;OB04;Instalações hidrossanitárias;2025-03-04;2025-03-08;2026-05-02;402900,0;Encerrado
+CT-2025-062;F070;OB02;Fornecimento de concreto e aço;2025-03-06;2025-03-23;2026-02-16;343000,0;Encerrado
+CT-2025-063;F028;OB07;Fornecimento de concreto e aço;2025-03-07;2025-03-15;2025-11-10;402300,0;Encerrado
+CT-2025-064;F063;OB03;Instalações hidrossanitárias;2025-03-14;2025-03-17;2025-10-13;160600,0;Encerrado
+CT-2025-065;F056;OB06;Execução de fundações e estrutura;2025-03-14;2025-03-31;2025-09-27;1064400,0;Encerrado
+CT-2025-066;F086;OB04;Execução de fundações e estrutura;2025-03-18;2025-03-24;2026-01-18;745700,0;Encerrado
+CT-2025-067;F062;OB07;Instalações hidrossanitárias;2025-03-26;2025-03-30;2026-02-23;798100,0;Encerrado
+CT-2025-068;F012;OB01;Fornecimento de concreto e aço;2025-03-30;2025-04-13;2026-01-08;1448500,0;Encerrado
+CT-2025-069;F059;OB03;Projetos, ensaios e laudos;2025-04-04;2025-04-23;2025-10-20;49100,0;Encerrado
+CT-2025-070;F051;OB05;Execução de fundações e estrutura;2025-04-08;2025-04-25;2026-03-21;1680100,0;Encerrado
+CT-2025-071;F035;OB02;Execução de fundações e estrutura;2025-04-09;2025-04-28;2026-06-22;1127600,0;Ativo
+CT-2025-072;F090;OB04;Fornecimento de concreto e aço;2025-04-13;2025-04-21;2026-07-15;1216400,0;Ativo
+CT-2025-073;F042;OB06;Execução de fundações e estrutura;2025-04-13;2025-04-23;2026-08-16;1069300,0;Ativo
+CT-2025-074;F077;OB07;Projetos, ensaios e laudos;2025-04-13;2025-04-25;2026-11-16;47900,0;Ativo
+CT-2025-075;F031;OB07;Projetos, ensaios e laudos;2025-04-19;2025-04-22;2026-04-17;127600,0;Encerrado
+CT-2025-076;F095;OB05;Fornecimento de concreto e aço;2025-04-20;2025-04-26;2026-12-17;672300,0;Ativo
+CT-2025-077;F061;OB06;Projetos, ensaios e laudos;2025-04-26;2025-05-06;2026-09-28;192400,0;Ativo
+CT-2025-078;F050;OB06;Alvenaria, reboco e revestimento;2025-05-01;2025-05-15;2026-05-10;423500,0;Ativo
+CT-2025-079;F093;OB03;Alvenaria, reboco e revestimento;2025-05-03;2025-05-15;2026-01-10;532900,0;Encerrado
+CT-2025-080;F044;OB03;Alvenaria, reboco e revestimento;2025-05-06;2025-05-10;2026-10-02;231100,0;Encerrado
+CT-2025-081;F018;OB05;Execução de fundações e estrutura;2025-05-12;2025-05-21;2026-07-15;704200,0;Encerrado
+CT-2025-082;F039;OB02;Alvenaria, reboco e revestimento;2025-05-12;2025-05-25;2026-06-19;479300,0;Encerrado
+CT-2025-083;F080;OB04;Projetos, ensaios e laudos;2025-05-12;2025-05-21;2026-05-16;172400,0;Encerrado
+CT-2025-084;F017;OB02;Alvenaria, reboco e revestimento;2025-05-13;2025-05-24;2025-12-20;394600,0;Encerrado
+CT-2025-085;F005;OB01;Fornecimento de concreto e aço;2025-05-14;2025-05-24;2026-07-18;870500,0;Encerrado
+CT-2025-086;F088;OB03;Projetos, ensaios e laudos;2025-05-19;2025-06-02;2026-03-29;104400,0;Encerrado
+CT-2025-087;F060;OB02;Locação de equipamentos;2025-05-20;2025-06-06;2026-05-02;310300,0;Ativo
+CT-2025-088;F033;OB03;Instalações elétricas;2025-05-29;2025-06-12;2026-08-06;515800,0;Encerrado
+CT-2025-089;F009;OB07;Execução de fundações e estrutura;2025-05-30;2025-06-12;2026-03-09;1726000,0;Encerrado
+CT-2025-090;F044;OB02;Alvenaria, reboco e revestimento;2025-06-02;2025-06-08;2026-11-30;1082000,0;Ativo
+CT-2025-091;F071;OB08;Instalações elétricas;2025-06-02;2025-06-13;2026-05-09;275700,0;Ativo
+CT-2025-092;F052;OB02;Alvenaria, reboco e revestimento;2025-06-04;2025-06-22;2026-01-18;472000,0;Encerrado
+CT-2025-093;F035;OB03;Execução de fundações e estrutura;2025-06-06;2025-06-16;2027-01-07;1727300,0;Ativo
+CT-2025-094;F059;OB01;Projetos, ensaios e laudos;2025-06-09;2025-06-13;2026-10-06;42200,0;Encerrado
+CT-2025-095;F005;OB08;Fornecimento de concreto e aço;2025-06-13;2025-06-18;2026-09-11;512900,0;Encerrado
+CT-2025-096;F046;OB06;Fornecimento de concreto e aço;2025-06-15;2025-06-29;2027-01-20;833200,0;Ativo
+CT-2025-097;F066;OB04;Instalações hidrossanitárias;2025-06-16;2025-06-26;2026-07-21;519200,0;Encerrado
+CT-2025-098;F016;OB05;Execução de fundações e estrutura;2025-06-17;2025-06-29;2026-06-24;2016300,0;Ativo
+CT-2025-099;F059;OB02;Projetos, ensaios e laudos;2025-06-28;2025-07-03;2026-12-25;75700,0;Ativo
+CT-2025-100;F060;OB04;Locação de equipamentos;2025-06-28;2025-07-03;2026-10-26;80200,0;Encerrado
+CT-2025-101;F018;OB08;Execução de fundações e estrutura;2025-06-29;2025-07-02;2026-01-28;1388600,0;Encerrado
+CT-2025-102;F003;OB07;Projetos, ensaios e laudos;2025-07-01;2025-07-06;2026-07-31;72100,0;Encerrado
+CT-2025-103;F050;OB07;Alvenaria, reboco e revestimento;2025-07-01;2025-07-12;2027-02-02;619800,0;Ativo
+CT-2025-104;F083;OB05;Execução de fundações e estrutura;2025-07-03;2025-07-11;2026-04-07;652300,0;Encerrado
+CT-2025-105;F054;OB02;Execução de fundações e estrutura;2025-07-07;2025-07-19;2026-01-15;790700,0;Ativo
+CT-2025-106;F094;OB03;Locação de equipamentos;2025-07-09;2025-07-26;2027-03-18;148300,0;Ativo
+CT-2025-107;F041;OB03;Instalações elétricas;2025-07-10;2025-07-19;2026-04-15;180500,0;Encerrado
+CT-2025-108;F098;OB07;Instalações hidrossanitárias;2025-07-12;2025-07-19;2026-12-11;387100,0;Ativo
+CT-2025-109;F015;OB06;Instalações hidrossanitárias;2025-07-15;2025-07-22;2026-10-15;150600,0;Ativo
+CT-2025-110;F010;OB03;Execução de fundações e estrutura;2025-07-15;2025-07-23;2026-03-20;913200,0;Encerrado
+CT-2025-111;F027;OB04;Execução de fundações e estrutura;2025-07-17;2025-08-04;2026-08-29;510400,0;Encerrado
+CT-2025-112;F011;OB02;Instalações elétricas;2025-07-22;2025-07-30;2026-04-26;435600,0;Ativo
+CT-2025-113;F050;OB06;Alvenaria, reboco e revestimento;2025-07-24;2025-07-31;2027-02-21;717800,0;Ativo
+CT-2025-114;F028;OB06;Fornecimento de concreto e aço;2025-07-30;2025-08-13;2026-05-10;882900,0;Encerrado
+CT-2025-115;F072;OB02;Locação de equipamentos;2025-08-03;2025-08-12;2026-04-09;116000,0;Encerrado
+CT-2025-116;F072;OB05;Locação de equipamentos;2025-08-04;2025-08-21;2027-01-13;407600,0;Ativo
+CT-2025-117;F075;OB02;Locação de equipamentos;2025-08-05;2025-08-20;2027-04-12;200600,0;Ativo
+CT-2025-118;F053;OB06;Instalações elétricas;2025-08-08;2025-08-25;2026-04-22;792100,0;Ativo
+CT-2025-119;F034;OB02;Projetos, ensaios e laudos;2025-08-11;2025-08-19;2026-02-15;59200,0;Encerrado
+CT-2025-120;F015;OB04;Instalações hidrossanitárias;2025-08-12;2025-08-31;2026-11-24;779700,0;Encerrado
+CT-2025-121;F067;OB08;Locação de equipamentos;2025-08-18;2025-09-03;2027-03-27;366300,0;Ativo
+CT-2025-122;F002;OB06;Instalações elétricas;2025-08-25;2025-09-04;2026-11-28;308200,0;Encerrado
+CT-2025-123;F024;OB01;Alvenaria, reboco e revestimento;2025-08-29;2025-09-15;2026-09-10;437000,0;Ativo
+CT-2025-124;F020;OB03;Fornecimento de concreto e aço;2025-08-31;2025-09-03;2026-06-30;867800,0;Encerrado
+CT-2025-125;F045;OB01;Alvenaria, reboco e revestimento;2025-09-02;2025-09-17;2027-04-10;462800,0;Ativo
+CT-2025-126;F026;OB02;Instalações elétricas;2025-09-04;2025-09-20;2027-02-12;197600,0;Ativo
+CT-2025-127;F092;OB05;Fornecimento de concreto e aço;2025-09-05;2025-09-24;2026-11-18;377800,0;Encerrado
+CT-2025-128;F009;OB08;Execução de fundações e estrutura;2025-09-05;2025-09-16;2026-06-13;504500,0;Ativo
+CT-2025-129;F054;OB01;Execução de fundações e estrutura;2025-09-05;2025-09-13;2027-02-05;1757700,0;Ativo
+CT-2025-130;F023;OB06;Locação de equipamentos;2025-09-09;2025-09-24;2027-04-17;135700,0;Ativo
+CT-2025-131;F043;OB07;Instalações hidrossanitárias;2025-09-16;2025-09-28;2027-02-20;230800,0;Ativo
+CT-2025-132;F048;OB07;Instalações hidrossanitárias;2025-09-19;2025-10-03;2027-05-26;188700,0;Ativo
+CT-2025-133;F044;OB08;Alvenaria, reboco e revestimento;2025-09-21;2025-10-01;2027-05-24;439500,0;Ativo
+CT-2025-134;F054;OB06;Execução de fundações e estrutura;2025-09-27;2025-10-12;2027-01-05;823300,0;Ativo
+CT-2025-135;F078;OB05;Locação de equipamentos;2025-09-29;2025-10-15;2026-05-13;82400,0;Encerrado
+CT-2025-136;F015;OB04;Instalações hidrossanitárias;2025-10-01;2025-10-11;2026-10-06;175600,0;Ativo
+CT-2025-137;F012;OB05;Fornecimento de concreto e aço;2025-10-04;2025-10-16;2026-11-10;458400,0;Ativo
+CT-2025-138;F094;OB05;Locação de equipamentos;2025-10-11;2025-10-15;2026-10-10;96700,0;Ativo
+CT-2025-139;F098;OB07;Instalações hidrossanitárias;2025-10-13;2025-10-30;2027-03-24;159000,0;Ativo
+CT-2025-140;F077;OB08;Projetos, ensaios e laudos;2025-10-17;2025-10-23;2026-06-20;48500,0;Encerrado
+CT-2025-141;F087;OB07;Alvenaria, reboco e revestimento;2025-10-20;2025-11-07;2026-10-03;889000,0;Ativo
+CT-2025-142;F015;OB01;Instalações hidrossanitárias;2025-10-20;2025-11-02;2026-10-28;298900,0;Encerrado
+CT-2025-143;F063;OB03;Instalações hidrossanitárias;2025-10-24;2025-11-07;2026-05-06;224700,0;Encerrado
+CT-2025-144;F038;OB01;Instalações elétricas;2025-10-28;2025-11-06;2026-12-01;232000,0;Ativo
+CT-2025-145;F029;OB08;Execução de fundações e estrutura;2025-11-01;2025-11-13;2026-10-09;884100,0;Encerrado
+CT-2025-146;F007;OB02;Locação de equipamentos;2025-11-03;2025-11-21;2026-05-20;300100,0;Encerrado
+CT-2025-147;F076;OB06;Instalações elétricas;2025-11-06;2025-11-19;2027-04-13;492600,0;Ativo
+CT-2025-148;F010;OB08;Execução de fundações e estrutura;2025-11-16;2025-12-02;2026-10-28;1311200,0;Ativo
+CT-2025-149;F016;OB01;Execução de fundações e estrutura;2025-11-17;2025-11-30;2027-07-23;740900,0;Ativo
+CT-2025-150;F082;OB02;Instalações elétricas;2025-11-18;2025-12-02;2027-06-25;574100,0;Ativo
+CT-2025-151;F079;OB05;Locação de equipamentos;2025-11-19;2025-11-30;2026-05-29;99400,0;Encerrado
+CT-2025-152;F098;OB06;Instalações hidrossanitárias;2025-11-19;2025-11-23;2026-12-18;735800,0;Ativo
+CT-2025-153;F029;OB07;Execução de fundações e estrutura;2025-11-22;2025-11-30;2027-03-25;1466500,0;Ativo
+CT-2025-154;F097;OB02;Projetos, ensaios e laudos;2025-11-24;2025-12-08;2027-06-01;102900,0;Ativo
+CT-2025-155;F006;OB07;Fornecimento de concreto e aço;2025-11-24;2025-12-06;2027-04-30;653000,0;Ativo
+CT-2025-156;F062;OB06;Instalações hidrossanitárias;2025-11-26;2025-11-30;2026-11-25;293200,0;Encerrado
+CT-2025-157;F017;OB04;Alvenaria, reboco e revestimento;2025-11-28;2025-12-03;2026-08-30;887200,0;Encerrado
+CT-2025-158;F034;OB01;Projetos, ensaios e laudos;2025-12-03;2025-12-09;2027-08-01;72400,0;Ativo
+CT-2025-159;F068;OB01;Locação de equipamentos;2025-12-08;2025-12-22;2027-06-15;64900,0;Ativo
+CT-2025-160;F041;OB04;Instalações elétricas;2025-12-09;2025-12-15;2027-02-08;340600,0;Ativo
+CT-2025-161;F056;OB01;Execução de fundações e estrutura;2025-12-12;2025-12-22;2026-08-19;1678700,0;Encerrado
+CT-2025-162;F005;OB07;Fornecimento de concreto e aço;2025-12-13;2025-12-20;2026-07-18;327700,0;Encerrado
+CT-2025-163;F055;OB04;Fornecimento de concreto e aço;2025-12-17;2025-12-23;2026-10-19;326500,0;Ativo
+CT-2025-164;F094;OB05;Locação de equipamentos;2025-12-20;2025-12-29;2027-02-22;139800,0;Ativo
+CT-2025-165;F005;OB03;Fornecimento de concreto e aço;2025-12-29;2026-01-13;2027-03-09;578600,0;Ativo
+CT-2026-166;F029;OB08;Execução de fundações e estrutura;2026-01-03;2026-01-15;2027-01-10;1532900,0;Ativo
+CT-2026-167;F058;OB03;Instalações elétricas;2026-01-08;2026-01-22;2027-06-16;724800,0;Ativo
+CT-2026-168;F103;OB03;Projetos, ensaios e laudos;2026-01-12;2026-01-22;2027-07-16;259400,0;Ativo
+CT-2026-169;F011;OB05;Instalações elétricas;2026-01-22;2026-02-08;2027-01-04;249200,0;Ativo
+CT-2026-170;F061;OB07;Projetos, ensaios e laudos;2026-01-24;2026-02-02;2027-02-27;65100,0;Ativo
+CT-2026-171;F048;OB08;Instalações hidrossanitárias;2026-01-30;2026-02-16;2027-10-09;407800,0;Ativo
+CT-2026-172;F087;OB08;Alvenaria, reboco e revestimento;2026-02-02;2026-02-06;2026-12-03;686100,0;Ativo
+CT-2026-173;F038;OB04;Instalações elétricas;2026-02-02;2026-02-10;2026-11-07;306500,0;Ativo
+CT-2026-174;F024;OB05;Alvenaria, reboco e revestimento;2026-02-06;2026-02-18;2027-04-14;401700,0;Ativo
+CT-2026-175;F059;OB04;Projetos, ensaios e laudos;2026-02-10;2026-02-14;2026-10-12;103400,0;Ativo
+CT-2026-176;F030;OB06;Locação de equipamentos;2026-02-21;2026-03-12;2027-04-06;227700,0;Ativo
+CT-2026-177;F011;OB03;Instalações elétricas;2026-03-02;2026-03-06;2027-09-27;251200,0;Ativo
+CT-2026-178;F062;OB08;Instalações hidrossanitárias;2026-03-03;2026-03-15;2027-02-08;297300,0;Ativo
+CT-2026-179;F065;OB03;Locação de equipamentos;2026-03-06;2026-03-16;2027-10-07;74900,0;Ativo
+CT-2026-180;F019;OB04;Projetos, ensaios e laudos;2026-03-06;2026-03-21;2027-05-15;165400,0;Ativo
+CT-2026-181;F075;OB06;Locação de equipamentos;2026-03-06;2026-03-21;2027-02-14;179000,0;Ativo
+CT-2026-182;F012;OB04;Fornecimento de concreto e aço;2026-03-06;2026-03-23;2027-07-16;1032900,0;Ativo
+CT-2026-183;F084;OB06;Instalações hidrossanitárias;2026-03-11;2026-03-17;2027-11-07;485300,0;Ativo
+CT-2026-184;F041;OB03;Instalações elétricas;2026-03-12;2026-03-20;2026-09-16;215400,0;Ativo
+CT-2026-185;F037;OB07;Locação de equipamentos;2026-03-12;2026-03-29;2026-09-25;60100,0;Encerrado
+CT-2026-186;F085;OB06;Alvenaria, reboco e revestimento;2026-03-14;2026-04-02;2027-08-25;733900,0;Ativo
+CT-2026-187;F021;OB02;Instalações hidrossanitárias;2026-03-17;2026-04-04;2026-10-01;221500,0;Ativo
+CT-2026-188;F046;OB06;Fornecimento de concreto e aço;2026-03-18;2026-03-31;2027-08-23;427800,0;Ativo
+CT-2026-189;F037;OB06;Locação de equipamentos;2026-03-19;2026-03-26;2027-10-17;77200,0;Ativo
+CT-2026-190;F101;OB03;Execução de fundações e estrutura;2026-03-21;2026-03-30;2026-09-26;736000,0;Ativo
+CT-2026-191;F059;OB03;Projetos, ensaios e laudos;2026-03-22;2026-03-29;2027-10-20;186500,0;Ativo
+CT-2026-192;F058;OB01;Instalações elétricas;2026-03-23;2026-03-28;2027-11-18;293900,0;Ativo
+CT-2026-193;F014;OB08;Alvenaria, reboco e revestimento;2026-03-26;2026-04-04;2027-10-26;980900,0;Ativo
+CT-2026-194;F003;OB06;Projetos, ensaios e laudos;2026-03-30;2026-04-04;2027-01-29;141400,0;Ativo
+CT-2026-195;F070;OB04;Fornecimento de concreto e aço;2026-04-11;2026-04-30;2027-10-22;459200,0;Ativo
+CT-2026-196;F064;OB05;Instalações hidrossanitárias;2026-04-14;2026-05-02;2027-11-23;290400,0;Ativo
+CT-2026-197;F073;OB05;Instalações hidrossanitárias;2026-04-18;2026-04-22;2027-03-18;618700,0;Ativo
+CT-2026-198;F072;OB04;Locação de equipamentos;2026-04-19;2026-05-08;2027-07-02;73500,0;Ativo
+CT-2026-199;F081;OB07;Instalações elétricas;2026-04-26;2026-05-11;2027-11-02;396900,0;Ativo
+CT-2026-200;F054;OB05;Execução de fundações e estrutura;2026-04-28;2026-05-08;2026-11-04;2512500,0;Encerrado
+CT-2026-201;F002;OB07;Instalações elétricas;2026-05-02;2026-05-06;2027-10-28;444200,0;Ativo
+CT-2026-202;F021;OB03;Instalações hidrossanitárias;2026-05-07;2026-05-17;2026-11-13;355000,0;Encerrado
+CT-2026-203;F046;OB06;Fornecimento de concreto e aço;2026-05-09;2026-05-16;2027-11-07;397200,0;Ativo
+CT-2026-204;F013;OB04;Instalações hidrossanitárias;2026-05-12;2026-05-17;2027-03-13;571600,0;Ativo
+CT-2026-205;F023;OB07;Locação de equipamentos;2026-05-12;2026-05-25;2027-10-17;339200,0;Ativo
+CT-2026-206;F026;OB03;Instalações elétricas;2026-05-30;2026-06-16;2027-02-11;206300,0;Ativo
+CT-2026-207;F034;OB03;Projetos, ensaios e laudos;2026-06-03;2026-06-21;2027-04-17;160500,0;Ativo
+CT-2026-208;F087;OB07;Alvenaria, reboco e revestimento;2026-06-12;2026-06-24;2027-08-18;808200,0;Ativo
+CT-2026-209;F046;OB07;Fornecimento de concreto e aço;2026-06-12;2026-06-20;2027-02-15;383600,0;Ativo
+CT-2026-210;F003;OB07;Projetos, ensaios e laudos;2026-06-15;2026-06-24;2027-10-17;42000,0;Ativo
+CT-2026-211;F046;OB07;Fornecimento de concreto e aço;2026-06-17;2026-07-05;2027-12-27;602600,0;Ativo
+CT-2026-212;F100;OB04;Instalações hidrossanitárias;2026-06-18;2026-06-23;2026-12-20;351200,0;Ativo
+CT-2026-213;F102;OB07;Execução de fundações e estrutura;2026-06-18;2026-06-30;2027-02-25;1005100,0;Ativo
+CT-2026-214;F099;OB04;Instalações hidrossanitárias;2026-06-20;2026-07-07;2027-11-29;177300,0;Ativo
+CT-2026-215;F020;OB05;Fornecimento de concreto e aço;2026-06-30;2026-07-09;2027-12-31;1070700,0;Ativo
+CT-2026-216;F059;OB05;Projetos, ensaios e laudos;2026-07-03;2026-07-15;2028-02-05;75500,0;Ativo
+CT-2026-217;F049;OB06;Execução de fundações e estrutura;2026-07-04;2026-07-12;2028-01-03;1803600,0;Ativo
+CT-2026-218;F047;OB08;Alvenaria, reboco e revestimento;2026-07-05;2026-07-16;2028-01-07;221300,0;Ativo
+CT-2026-219;F026;OB04;Instalações elétricas;2026-07-09;2026-07-14;2027-09-07;220500,0;Ativo
+CT-2026-220;F057;OB07;Fornecimento de concreto e aço;2026-07-13;2026-07-23;2027-03-20;434200,0;Ativo
+CT-2026-221;F018;OB08;Execução de fundações e estrutura;2026-07-17;2026-08-05;2027-12-28;1931800,0;Ativo
+CT-2026-222;F004;OB03;Alvenaria, reboco e revestimento;2026-07-21;2026-08-09;2027-10-03;802000,0;Ativo
+CT-2026-223;F028;OB08;Fornecimento de concreto e aço;2026-07-22;2026-07-28;2027-12-20;1062700,0;Ativo
+CT-2026-224;F059;OB05;Projetos, ensaios e laudos;2026-07-22;2026-07-26;2027-04-22;69500,0;Ativo
+CT-2026-225;F077;OB06;Projetos, ensaios e laudos;2026-07-24;2026-08-12;2028-03-04;193900,0;Ativo
+CT-2026-226;F023;OB05;Locação de equipamentos;2026-07-25;2026-07-28;2027-12-20;164300,0;Ativo
+CT-2026-227;F030;OB08;Locação de equipamentos;2026-08-06;2026-08-10;2027-08-05;136600,0;Ativo
+CT-2026-228;F005;OB06;Fornecimento de concreto e aço;2026-08-11;2026-08-28;2028-02-19;514500,0;Ativo
+CT-2026-229;F051;OB03;Execução de fundações e estrutura;2026-08-16;2026-08-23;2027-07-19;736700,0;Ativo
+CT-2026-230;F081;OB08;Instalações elétricas;2026-08-17;2026-08-29;2027-03-27;595600,0;Ativo
+CT-2026-231;F025;OB03;Instalações elétricas;2026-08-19;2026-08-24;2027-06-20;586300,0;Ativo
+CT-2026-232;F079;OB08;Locação de equipamentos;2026-08-21;2026-09-02;2028-04-24;64700,0;Ativo
+CT-2026-233;F026;OB05;Instalações elétricas;2026-08-22;2026-09-02;2027-09-27;247100,0;Ativo
+CT-2026-234;F023;OB08;Locação de equipamentos;2026-09-04;2026-09-08;2027-11-02;288000,0;Ativo
+CT-2026-235;F098;OB07;Instalações hidrossanitárias;2026-09-16;2026-09-24;2027-07-21;324600,0;Ativo
+CT-2026-236;F019;OB07;Projetos, ensaios e laudos;2026-09-18;2026-10-01;2027-04-29;51800,0;Ativo
+CT-2026-237;F044;OB08;Alvenaria, reboco e revestimento;2026-09-20;2026-09-28;2027-10-23;464000,0;Ativo
+CT-2026-238;F047;OB08;Alvenaria, reboco e revestimento;2026-09-27;2026-09-30;2027-12-24;390500,0;Ativo
+CT-2026-239;F003;OB08;Projetos, ensaios e laudos;2026-09-29;2026-10-09;2027-04-07;84800,0;Ativo
+CT-2026-240;F060;OB07;Locação de equipamentos;2026-09-30;2026-10-03;2027-10-28;72200,0;Ativo

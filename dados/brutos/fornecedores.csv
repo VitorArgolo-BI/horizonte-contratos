@@ -1,0 +1,104 @@
+﻿cod_fornecedor;razao_social;cnpj;categoria;cidade;uf;situacao_cadastral
+F001;Mutamba Locações Ltda;23.045.790/0001-27;Locação de equipamentos;Goiânia;GO;Ativa
+F002;Chapada Alta Elétrica Ltda;52.599.142/0001-10;Instalações elétricas;Brasília;DF;Ativa
+F003;Cagaiteira Engenharia Ltda;17.550.003/0001-00;Serviços técnicos;Brasília;DF;Ativa
+F004;Aroeirinha Alvenaria Ltda;45.167.831/0001-90;Alvenaria e revestimento;Goiânia;GO;Ativa
+F005;Pirapitinga Concreto S.A.;44.460.396/0001-25;Concreto e aço;Brasília;DF;Ativa
+F006;Pedra Canga Concreto S.A.;2304735000134;Concreto e aço;Brasília;DF;Ativa
+F007;Pedra Canga Locações Ltda;22.665.322/0001-92;Locação de equipamentos;Goiânia;GO;Ativa
+F008;Veredal Hidráulica Ltda;57.829.426/0001-70;Instalações hidráulicas;Goiânia;GO;Ativa
+F009;Aroeirinha Fundações Ltda;46.350.130/0001-55;Fundações e estrutura;Brasília;DF;Inapta
+F010;Murici Fundações Ltda;26.588.228/0001-38;Fundações e estrutura;Goiânia;GO;Ativa
+F011;Pirapitinga Elétrica Ltda;09.489.951/0001-40;Instalações elétricas;Goiânia;GO;Ativa
+F012;Guarirobal Concreto S.A.;02.059.723/0001-91;Concreto e aço;Anápolis;GO;Suspensa
+F013;Sucupiral Hidráulica Ltda;56.226.508/0001-67;Instalações hidráulicas;Aparecida de Goiânia;GO;Ativa
+F014;Cagaiteira Alvenaria Ltda;19.904.612/0001-37;Alvenaria e revestimento;Brasília;DF;Ativa
+F015;Cagaiteira Hidráulica Ltda;19.639.799/0001-99;Instalações hidráulicas;Goiânia;GO;Baixada
+F016;Capim Dourado Fundações Ltda;37.689.695/0001-70;Fundações e estrutura;Aparecida de Goiânia;GO;Ativa
+F017;Sucupiral Alvenaria Ltda;53713306000151;Alvenaria e revestimento;Aparecida de Goiânia;GO;Ativa
+F018;Ribeirão Fundo Fundações Ltda;58337747000110;Fundações e estrutura;Brasília;DF;Inapta
+F019;Murici Engenharia Ltda;40.981.861/0001-12;Serviços técnicos;Aparecida de Goiânia;GO;Ativa
+F020;Murici Concreto S.A.;40037986000199;Concreto e aço;Goiânia;GO;Ativa
+F021;Baruzeiro Hidráulica Ltda;9334454000173;Instalações hidráulicas;Goiânia;GO;Ativa
+F022;Chapada Alta Concreto S.A.;19.287.345/0001-04;Concreto e aço;Goiânia;GO;Ativa
+F023;Pirapitinga Locações Ltda;20.799.420/0001-97;Locação de equipamentos;Brasília;DF;Ativa
+F024;Pirapitinga Alvenaria Ltda;12.961.545/0001-43;Alvenaria e revestimento;Goiânia;GO;Ativa
+F025;Mutamba Elétrica Ltda;22.884.384/0001-95;Instalações elétricas;Brasília;DF;Ativa
+F026;Lobeira Elétrica Ltda;53.608.907/0001-02;Instalações elétricas;Aparecida de Goiânia;GO;Ativa
+F027;Jatobazal Fundações Ltda;33.261.348/0001-91;Fundações e estrutura;Brasília;DF;Ativa
+F028;Tamboril Concreto S.A.;10.711.850/0001-51;Concreto e aço;Brasília;DF;Ativa
+F029;Veredal Fundações Ltda;36.363.571/0001-38;Fundações e estrutura;Brasília;DF;Ativa
+F030;Sucupiral Locações Ltda;33.736.249/0001-19;Locação de equipamentos;Brasília;DF;Ativa
+F031;Aroeirinha Engenharia Ltda;38.454.987/0001-97;Serviços técnicos;Brasília;DF;Ativa
+F032;Aroeirinha Elétrica Ltda;04.990.926/0001-22;Instalações elétricas;Goiânia;GO;Ativa
+F033;Pedra Canga Elétrica Ltda;31.388.334/0001-08;Instalações elétricas;Goiânia;GO;Ativa
+F034;Baruzeiro Engenharia Ltda;14549704000122;Serviços técnicos;Goiânia;GO;Ativa
+F035;Pedra Canga Fundações Ltda;56.386.825/0001-40;Fundações e estrutura;Aparecida de Goiânia;GO;Ativa
+F036;Capim Dourado Hidráulica Ltda;57.220.993/0001-24;Instalações hidráulicas;Goiânia;GO;Ativa
+F037;Guarirobal Locações Ltda;28.703.150/0001-80;Locação de equipamentos;Brasília;DF;Ativa
+F038;Sucupiral Elétrica Ltda;50.892.874/0001-79;Instalações elétricas;Goiânia;GO;Ativa
+F039;Baruzeiro Alvenaria Ltda;01.313.117/0001-98;Alvenaria e revestimento;Goiânia;GO;Ativa
+F040;Mutamba Concreto S.A.;18.164.131/0001-70;Concreto e aço;Goiânia;GO;Ativa
+F041;Baruzeiro Elétrica Ltda;48.686.773/0001-08;Instalações elétricas;Goiânia;GO;Ativa
+F042;Mutamba Fundações Ltda;15217256000122;Fundações e estrutura;Goiânia;GO;Ativa
+F043;Pirapitinga Hidráulica Ltda;56.916.125/0001-10;Instalações hidráulicas;Brasília;DF;Ativa
+F044;Ribeirão Fundo Alvenaria Ltda;16.485.161/0001-52;Alvenaria e revestimento;Brasília;DF;Ativa
+F045;Capim Dourado Alvenaria Ltda;06.364.795/0001-01;Alvenaria e revestimento;Aparecida de Goiânia;GO;Ativa
+F046;Veredal Concreto S.A.;53.291.423/0001-74;Concreto e aço;Brasília;DF;Ativa
+F047;Pedra Canga Alvenaria Ltda;08.777.510/0001-81;Alvenaria e revestimento;Brasília;DF;Ativa
+F048;Jatobazal Hidráulica Ltda;56.127.969/0001-82;Instalações hidráulicas;Brasília;DF;Ativa
+F049;Mangabeiral Fundações Ltda;25202958000196;Fundações e estrutura;Brasília;DF;Ativa
+F050;Mangabeiral Alvenaria Ltda;26.895.733/0001-25;Alvenaria e revestimento;Brasília;DF;Ativa
+F051;Lobeira Fundações Ltda;19309091000170;Fundações e estrutura;Goiânia;GO;Ativa
+F052;Jatobazal Alvenaria Ltda;58.192.968/0001-47;Alvenaria e revestimento;Aparecida de Goiânia;GO;Ativa
+F053;Capim Dourado Elétrica Ltda;46.866.874/0001-27;Instalações elétricas;Brasília;DF;Ativa
+F054;Cagaiteira Fundações Ltda;59.550.100/0001-34;Fundações e estrutura;Anápolis;GO;Ativa
+F055;Angical Concreto S.A.;19.920.057/0001-37;Concreto e aço;Goiânia;GO;Ativa
+F056;Guarirobal Fundações Ltda;07.842.867/0001-33;Fundações e estrutura;Aparecida de Goiânia;GO;Ativa
+F057;Baruzeiro Concreto S.A.;18.629.061/0001-88;Concreto e aço;Goiânia;GO;Ativa
+F058;Veredal Elétrica Ltda;58.534.077/0001-21;Instalações elétricas;Goiânia;GO;Ativa
+F059;Mangabeiral Engenharia Ltda;11.661.406/0001-31;Serviços técnicos;Aparecida de Goiânia;GO;Ativa
+F060;Baruzeiro Locações Ltda;30.459.106/0001-19;Locação de equipamentos;Aparecida de Goiânia;GO;Ativa
+F061;Sucupiral Engenharia Ltda;44.087.369/0001-59;Serviços técnicos;Brasília;DF;Ativa
+F062;Murici Hidráulica Ltda;59.491.518/0001-18;Instalações hidráulicas;Brasília;DF;Ativa
+F063;Lobeira Hidráulica Ltda;06.573.529/0001-80;Instalações hidráulicas;Aparecida de Goiânia;GO;Ativa
+F064;Tamboril Hidráulica Ltda;59.883.628/0001-25;Instalações hidráulicas;Goiânia;GO;Ativa
+F065;Tamboril Locações Ltda;28141965000113;Locação de equipamentos;Brasília;DF;Ativa
+F066;Ribeirão Fundo Hidráulica Ltda;01.822.240/0001-34;Instalações hidráulicas;Goiânia;GO;Ativa
+F067;Cagaiteira Locações Ltda;11282432000159;Locação de equipamentos;Brasília;DF;Ativa
+F068;Capim Dourado Locações Ltda;11.576.825/0001-75;Locação de equipamentos;Anápolis;GO;Ativa
+F069;Pirapitinga Engenharia Ltda;14.181.647/0001-71;Serviços técnicos;Brasília;DF;Ativa
+F070;Aroeirinha Concreto S.A.;3649723000104;Concreto e aço;Goiânia;GO;Ativa
+F071;Murici Elétrica Ltda;12.589.641/0001-02;Instalações elétricas;Brasília;DF;Ativa
+F072;Aroeirinha Locações Ltda;03.642.304/0001-40;Locação de equipamentos;Goiânia;GO;Ativa
+F073;Chapada Alta Hidráulica Ltda;19.711.170/0001-02;Instalações hidráulicas;Goiânia;GO;Ativa
+F074;Mutamba Engenharia Ltda;45057609000135;Serviços técnicos;Goiânia;GO;Ativa
+F075;Murici Locações Ltda;16101922000125;Locação de equipamentos;Aparecida de Goiânia;GO;Ativa
+F076;Ribeirão Fundo Elétrica Ltda;37263870000163;Instalações elétricas;Aparecida de Goiânia;GO;Ativa
+F077;Capim Dourado Engenharia Ltda;10.043.770/0001-75;Serviços técnicos;Brasília;DF;Ativa
+F078;Veredal Locações Ltda;53.556.709/0001-34;Locação de equipamentos;Goiânia;GO;Ativa
+F079;Lobeira Locações Ltda;14582605000142;Locação de equipamentos;Goiânia;GO;Ativa
+F080;Chapada Alta Engenharia Ltda;32.456.219/0001-96;Serviços técnicos;Goiânia;GO;Ativa
+F081;Cagaiteira Elétrica Ltda;14.950.850/0001-65;Instalações elétricas;Brasília;DF;Ativa
+F082;Jatobazal Elétrica Ltda;08.242.714/0001-18;Instalações elétricas;Aparecida de Goiânia;GO;Ativa
+F083;Pirapitinga Fundações Ltda;23419481000170;Fundações e estrutura;Goiânia;GO;Ativa
+F084;Pedra Canga Hidráulica Ltda;55.044.616/0001-56;Instalações hidráulicas;Brasília;DF;Ativa
+F085;Guarirobal Alvenaria Ltda;45.060.559/0001-45;Alvenaria e revestimento;Goiânia;GO;Ativa
+F086;Baruzeiro Fundações Ltda;43.892.613/0001-93;Fundações e estrutura;Goiânia;GO;Ativa
+F087;Angical Alvenaria Ltda;50035624000112;Alvenaria e revestimento;Brasília;DF;Ativa
+F088;Guarirobal Engenharia Ltda;43475665000164;Serviços técnicos;Goiânia;GO;Ativa
+F089;Ribeirão Fundo Engenharia Ltda;49.957.528/0001-42;Serviços técnicos;Goiânia;GO;Ativa
+F090;Mangabeiral Concreto S.A.;26.670.700/0001-87;Concreto e aço;Goiânia;GO;Ativa
+F091;Pedra Canga Engenharia Ltda;46.548.698/0001-85;Serviços técnicos;Anápolis;GO;Ativa
+F092;Sucupiral Concreto S.A.;53.622.751/0001-06;Concreto e aço;Brasília;DF;Ativa
+F093;Veredal Alvenaria Ltda;56.271.944/0001-58;Alvenaria e revestimento;Aparecida de Goiânia;GO;Ativa
+F094;Ribeirão Fundo Locações Ltda;30.543.724/0001-42;Locação de equipamentos;Goiânia;GO;Ativa
+F095;Ribeirão Fundo Concreto S.A.;31.612.617/0001-91;Concreto e aço;Goiânia;GO;Ativa
+F096;Tamboril Alvenaria Ltda;54.426.336/0001-40;Alvenaria e revestimento;Goiânia;GO;Ativa
+F097;Lobeira Engenharia Ltda;03.207.337/0001-62;Serviços técnicos;Aparecida de Goiânia;GO;Ativa
+F098;Guarirobal Hidráulica Ltda;17478551000168;Instalações hidráulicas;Brasília;DF;Ativa
+F099;CAGAITEIRA HIDRÁULICA LTDA;19.639.799/0001-99;Instalações hidráulicas;Goiânia;GO;Baixada
+F100;CHAPADA ALTA HIDRÁULICA LTDA;19.711.170/0001-02;Instalações hidráulicas;Goiânia;GO;Ativa
+F101;MUTAMBA FUNDAÇÕES LTDA;15.217.256/0001-22;Fundações e estrutura;Goiânia;GO;Ativa
+F102;VEREDAL FUNDAÇÕES LTDA;36363571000138;Fundações e estrutura;Brasília;DF;Ativa
+F103;GUARIROBAL ENGENHARIA LTDA;43475665000164;Serviços técnicos;Goiânia;GO;Ativa

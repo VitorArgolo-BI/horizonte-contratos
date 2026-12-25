@@ -1,0 +1,60 @@
+/// Uma linha por fornecedor com contrato ativo e tipo de certidão exigido, inclusive as nunca entregues.
+table fExigencias
+
+	column 'Código Fornecedor'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Código Fornecedor
+
+	column 'Certidão'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Certidão
+
+	column Validade
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Validade
+
+	column 'Dias para Vencer'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Dias para Vencer
+
+	column 'Situação'
+		dataType: string
+		sortByColumn: 'Ordem Situação'
+		summarizeBy: none
+		sourceColumn: Situação
+
+	column 'Ordem Situação'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Ordem Situação
+
+	partition fExigencias = m
+		mode: import
+		source =
+				let
+				    Ativos = Table.SelectRows(ContratosTratados, each [status] = "Ativo"),
+				    Fornecedores = Table.Distinct(Table.SelectColumns(Ativos, {"cod_fornecedor"})),
+				    // Cada fornecedor recebe os 5 tipos. Sem isso, a certidão nunca entregue não apareceria
+				    ComLista = Table.AddColumn(Fornecedores, "tipo_certidao", each TiposCertidao[tipo_certidao]),
+				    Exigidas = Table.TransformColumnTypes(Table.ExpandListColumn(ComLista, "tipo_certidao"), {{"tipo_certidao", type text}}),
+				    Ultima = Table.Group(CertidoesTratadas, {"cod_fornecedor", "tipo_certidao"}, {{"validade", each List.Max([validade]), type nullable date}}),
+				    Une = Table.NestedJoin(Exigidas, {"cod_fornecedor", "tipo_certidao"}, Ultima, {"cod_fornecedor", "tipo_certidao"}, "Ult", JoinKind.LeftOuter),
+				    ComValidade = Table.ExpandTableColumn(Une, "Ult", {"validade"}),
+				    Dias = Table.AddColumn(ComValidade, "Dias para Vencer", each if [validade] = null then null else Duration.Days([validade] - DataBase), Int64.Type),
+				    Situacao = Table.AddColumn(Dias, "Situação", each
+				        if [Dias para Vencer] = null then "Ausente"
+				        else if [Dias para Vencer] < 0 then "Vencida"
+				        else if [Dias para Vencer] <= 15 then "Vence em 15 dias"
+				        else "Válida", type text),
+				    Ordem = Table.AddColumn(Situacao, "Ordem Situação", each List.PositionOf({"Ausente", "Vencida", "Vence em 15 dias", "Válida"}, [Situação]) + 1, Int64.Type),
+				    NomesAmigaveis = Table.RenameColumns(Ordem, {{"cod_fornecedor", "Código Fornecedor"}, {"tipo_certidao", "Certidão"}, {"validade", "Validade"}})
+				in
+				    NomesAmigaveis

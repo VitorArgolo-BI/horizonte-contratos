@@ -1,0 +1,184 @@
+/// Tabela auxiliar que reúne todas as medidas do relatório.
+table _Medidas
+
+	/// Contratos com status Ativo no sistema.
+	measure 'Contratos Ativos' =
+			CALCULATE (
+			    COUNTROWS ( fContratos ),
+			    fContratos[Status] = "Ativo"
+			)
+		formatString: #,0
+		displayFolder: 1 Contratos
+
+	/// Contratos ativos com ao menos uma das 4 pendências.
+	measure 'Contratos com Pendência' =
+			CALCULATE (
+			    COUNTROWS ( fContratos ),
+			    fContratos[Status] = "Ativo",
+			    fContratos[Pendências] > 0
+			)
+		formatString: #,0
+		displayFolder: 1 Contratos
+
+	/// Parte dos contratos ativos com alguma pendência.
+	measure '% com Pendência' =
+			DIVIDE ( [Contratos com Pendência], [Contratos Ativos] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 Contratos
+
+	/// Cadastro irregular do fornecedor, ou duas pendências ou mais.
+	measure 'Contratos Prioridade Alta' =
+			CALCULATE (
+			    COUNTROWS ( fContratos ),
+			    fContratos[Status] = "Ativo",
+			    fContratos[Prioridade] = "Alta"
+			)
+		formatString: #,0
+		displayFolder: 1 Contratos
+
+	/// Valor original mais aditivos dos contratos ativos.
+	measure 'Valor dos Contratos' =
+			CALCULATE (
+			    SUM ( fContratos[Valor Atual] ),
+			    fContratos[Status] = "Ativo"
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 1 Contratos
+
+	/// Valor atual dos contratos ativos com alguma pendência.
+	measure 'Valor com Pendência' =
+			CALCULATE (
+			    [Valor dos Contratos],
+			    fContratos[Pendências] > 0
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 1 Contratos
+
+	/// Conta cada tipo de pendência. Um contrato pode aparecer em mais de um tipo.
+	measure 'Contratos por Tipo de Pendência' =
+			SWITCH (
+			    SELECTEDVALUE ( dPendencias[Pendência] ),
+			    "Certidão vencida ou ausente", CALCULATE ( [Contratos Ativos], fContratos[Certidões Pendentes] > 0 ),
+			    "Prazo vencido", CALCULATE ( [Contratos Ativos], fContratos[Prazo Vencido] = "Sim" ),
+			    "Aditivos acima do limite", CALCULATE ( [Contratos Ativos], fContratos[Acima do Limite] = "Sim" ),
+			    "Cadastro irregular", CALCULATE ( [Contratos Ativos], fContratos[Situação Cadastral] <> "Ativa" ),
+			    [Contratos com Pendência]
+			)
+		formatString: #,0
+		displayFolder: 1 Contratos
+
+	/// Fornecedores com contrato ativo multiplicados pelos 5 tipos.
+	measure 'Certidões Exigidas' =
+			COUNTROWS ( fExigencias )
+		formatString: #,0
+		displayFolder: 2 Certidões
+
+	/// Certidões vencidas ou nunca entregues na data-base.
+	measure 'Certidões com Pendência' =
+			CALCULATE (
+			    COUNTROWS ( fExigencias ),
+			    fExigencias[Situação] IN { "Vencida", "Ausente" }
+			)
+		formatString: #,0
+		displayFolder: 2 Certidões
+
+	/// Soma dos pagamentos.
+	measure 'Total Pago' =
+			SUM ( fPagamentos[Valor Pago] )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 3 Pagamentos
+
+	/// Valor pago quando o fornecedor tinha certidão vencida ou ausente naquele dia.
+	measure 'Pago Irregular' =
+			CALCULATE (
+			    SUM ( fPagamentos[Valor Pago] ),
+			    fPagamentos[Irregular no Pagamento] = "Sim"
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 3 Pagamentos
+
+	/// Parte do valor pago em situação irregular.
+	measure '% Pago Irregular' =
+			DIVIDE ( [Pago Irregular], [Total Pago] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Pagamentos
+
+	/// Quantidade de pagamentos.
+	measure Pagamentos =
+			COUNTROWS ( fPagamentos )
+		formatString: #,0
+		displayFolder: 3 Pagamentos
+
+	/// Parte da quantidade de pagamentos em situação irregular.
+	measure '% de Pagamentos Irregulares' =
+			DIVIDE (
+			    CALCULATE ( [Pagamentos], fPagamentos[Irregular no Pagamento] = "Sim" ),
+			    [Pagamentos]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Pagamentos
+
+	/// Parte dos pagamentos com conferência documental registrada.
+	measure '% Conferido' =
+			DIVIDE (
+			    CALCULATE ( [Pagamentos], fPagamentos[Conferência] = "Sim" ),
+			    [Pagamentos]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Pagamentos
+
+	/// Valor pago depois do término do contrato, sem aditivo de prazo.
+	measure 'Pago Após o Fim' =
+			CALCULATE (
+			    SUM ( fPagamentos[Valor Pago] ),
+			    fPagamentos[Após o Fim] = "Sim"
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 3 Pagamentos
+
+	/// Quantidade de aditivos.
+	measure Aditivos =
+			COUNTROWS ( fAditivos )
+		formatString: #,0
+		displayFolder: 4 Aditivos
+
+	/// Soma dos acréscimos de valor.
+	measure 'Valor Acrescido' =
+			SUM ( fAditivos[Valor do Acréscimo] )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 4 Aditivos
+
+	/// Aditivos sem o nome de quem aprovou.
+	measure 'Aditivos sem Aprovador' =
+			CALCULATE ( [Aditivos], fAditivos[Aprovador] = "Não informado" )
+		formatString: #,0
+		displayFolder: 4 Aditivos
+
+	/// Contratos ativos e encerrados em que a soma dos aditivos passou do limite.
+	measure 'Contratos Acima do Limite' =
+			CALCULATE (
+			    COUNTROWS ( fContratos ),
+			    fContratos[Acima do Limite] = "Sim"
+			)
+		formatString: #,0
+		displayFolder: 4 Aditivos
+
+	/// Parte dos acréscimos que passou do limite.
+	measure 'Valor Acima do Limite' =
+			SUM ( fContratos[Excesso] )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 4 Aditivos
+
+	column Auxiliar
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Auxiliar
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(type table [Auxiliar = text], {})
+				in
+				    Fonte

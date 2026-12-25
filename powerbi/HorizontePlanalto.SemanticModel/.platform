@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.1.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "HorizontePlanalto"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8a1e8cd1-5ff6-0b57-6c09-b0ece60cc106"
+  }
+}

@@ -1,0 +1,40 @@
+/// Histórico de certidões entregues: serve para saber o que estava válido em cada data.
+table fCertidoes
+
+	column 'ID Certidão'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ID Certidão
+
+	column 'Código Fornecedor'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Código Fornecedor
+
+	column 'Certidão'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Certidão
+
+	column 'Emissão'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Emissão
+
+	column Validade
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Validade
+
+	partition fCertidoes = m
+		mode: import
+		source =
+				let
+				    NomesAmigaveis = Table.RenameColumns(CertidoesTratadas, {
+				        {"id_certidao", "ID Certidão"}, {"cod_fornecedor", "Código Fornecedor"}, {"tipo_certidao", "Certidão"}, {"emissao", "Emissão"}, {"validade", "Validade"}})
+				in
+				    NomesAmigaveis

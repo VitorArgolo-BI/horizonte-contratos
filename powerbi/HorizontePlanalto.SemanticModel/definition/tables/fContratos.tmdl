@@ -1,0 +1,170 @@
+/// Um contrato por linha, com prazo, valor, aditivos e pendências.
+table fContratos
+
+	column Contrato
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: Contrato
+
+	column 'Código Fornecedor'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Código Fornecedor
+
+	column 'Código Obra'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Código Obra
+
+	column Objeto
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Objeto
+
+	column 'Data de Assinatura'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Data de Assinatura
+
+	column 'Fim Original'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Fim Original
+
+	column 'Fim Atual'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Fim Atual
+
+	column Status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Status
+
+	column 'Valor Original'
+		dataType: double
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		summarizeBy: none
+		sourceColumn: Valor Original
+
+	column 'Acréscimo'
+		dataType: double
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		summarizeBy: none
+		sourceColumn: Acréscimo
+
+	column 'Valor Atual'
+		dataType: double
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		summarizeBy: none
+		sourceColumn: Valor Atual
+
+	column 'Pago no Contrato'
+		dataType: double
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		summarizeBy: none
+		sourceColumn: Pago no Contrato
+
+	column Saldo
+		dataType: double
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		summarizeBy: none
+		sourceColumn: Saldo
+
+	column 'Acréscimo %'
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		summarizeBy: none
+		sourceColumn: Acréscimo %
+
+	column Excesso
+		dataType: double
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		summarizeBy: none
+		sourceColumn: Excesso
+
+	column 'Acima do Limite'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Acima do Limite
+
+	column 'Dias Vencido'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Dias Vencido
+
+	column 'Prazo Vencido'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Prazo Vencido
+
+	/// Situação do CNPJ do fornecedor na data-base.
+	column 'Situação Cadastral' =
+			RELATED ( dFornecedores[Situação Cadastral] )
+		dataType: string
+		summarizeBy: none
+
+	/// Certidões vencidas ou ausentes do fornecedor na data-base.
+	column 'Certidões Pendentes' =
+			VAR Fornecedor = fContratos[Código Fornecedor]
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            fExigencias,
+			            fExigencias[Código Fornecedor] = Fornecedor
+			                && fExigencias[Situação] IN { "Vencida", "Ausente" }
+			        )
+			    ) + 0
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+
+	/// Quantidade de tipos de pendência, de 0 a 4.
+	column 'Pendências' =
+			IF ( fContratos[Certidões Pendentes] > 0, 1, 0 )
+			    + IF ( fContratos[Prazo Vencido] = "Sim", 1, 0 )
+			    + IF ( fContratos[Acima do Limite] = "Sim", 1, 0 )
+			    + IF ( fContratos[Situação Cadastral] <> "Ativa", 1, 0 )
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+
+	/// Alta: cadastro irregular ou duas pendências ou mais. Média: uma pendência.
+	column Prioridade =
+			SWITCH (
+			    TRUE (),
+			    fContratos[Status] <> "Ativo", "Encerrado",
+			    fContratos[Situação Cadastral] <> "Ativa", "Alta",
+			    fContratos[Pendências] >= 2, "Alta",
+			    fContratos[Pendências] = 1, "Média",
+			    "Em dia"
+			)
+		dataType: string
+		summarizeBy: none
+
+	partition fContratos = m
+		mode: import
+		source =
+				let
+				    ValorAtual = Table.AddColumn(ContratosTratados, "Valor Atual", each [valor_original] + [acrescimo], type number),
+				    Saldo = Table.AddColumn(ValorAtual, "Saldo", each [Valor Atual] - [valor_pago], type number),
+				    Percentual = Table.AddColumn(Saldo, "Acréscimo %", each [acrescimo] / [valor_original], type number),
+				    Excesso = Table.AddColumn(Percentual, "Excesso", each List.Max({0, [acrescimo] - [valor_original] * LimiteAditivo}), type number),
+				    AcimaLimite = Table.AddColumn(Excesso, "Acima do Limite", each if [#"Acréscimo %"] > LimiteAditivo then "Sim" else "Não", type text),
+				    // Prazo vencido só interessa em contrato que continua ativo
+				    DiasVencido = Table.AddColumn(AcimaLimite, "Dias Vencido", each if [status] = "Ativo" and [fim_atual] < DataBase then Duration.Days(DataBase - [fim_atual]) else 0, Int64.Type),
+				    PrazoVencido = Table.AddColumn(DiasVencido, "Prazo Vencido", each if [Dias Vencido] > 0 then "Sim" else "Não", type text),
+				    SemAuxiliares = Table.RemoveColumns(PrazoVencido, {"data_inicio", "novo_fim"}),
+				    NomesAmigaveis = Table.RenameColumns(SemAuxiliares, {
+				        {"cod_contrato", "Contrato"}, {"cod_fornecedor", "Código Fornecedor"}, {"cod_obra", "Código Obra"}, {"objeto", "Objeto"},
+				        {"data_assinatura", "Data de Assinatura"}, {"data_fim_original", "Fim Original"}, {"fim_atual", "Fim Atual"}, {"status", "Status"},
+				        {"valor_original", "Valor Original"}, {"acrescimo", "Acréscimo"}, {"valor_pago", "Pago no Contrato"}})
+				in
+				    NomesAmigaveis

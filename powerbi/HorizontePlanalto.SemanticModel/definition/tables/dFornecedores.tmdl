@@ -1,0 +1,51 @@
+/// Cadastro de fornecedores, um por CNPJ.
+table dFornecedores
+
+	column 'Código Fornecedor'
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: Código Fornecedor
+
+	column Fornecedor
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Fornecedor
+
+	column CNPJ
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CNPJ
+
+	column Categoria
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Categoria
+
+	column Cidade
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Cidade
+
+	column UF
+		dataType: string
+		summarizeBy: none
+		sourceColumn: UF
+
+	column 'Situação Cadastral'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Situação Cadastral
+
+	partition dFornecedores = m
+		mode: import
+		source =
+				let
+				    // Fica só o cadastro principal de cada CNPJ
+				    Principais = Table.SelectRows(FornecedoresTratados, each [cod_fornecedor] = [cod_principal]),
+				    SemAuxiliar = Table.RemoveColumns(Principais, {"cod_principal"}),
+				    NomesAmigaveis = Table.RenameColumns(SemAuxiliar, {
+				        {"cod_fornecedor", "Código Fornecedor"}, {"razao_social", "Fornecedor"}, {"cnpj", "CNPJ"}, {"categoria", "Categoria"},
+				        {"cidade", "Cidade"}, {"uf", "UF"}, {"situacao_cadastral", "Situação Cadastral"}})
+				in
+				    NomesAmigaveis

@@ -1,0 +1,134 @@
+/// Endereço dos CSVs: a pasta do GitHub ou uma pasta do computador, terminada em barra. Ex.: C:\Projetos\conformidade-fornecedores-contratos\dados\brutos\
+expression FonteDados = "https://raw.githubusercontent.com/VitorArgolo-BI/conformidade-fornecedores-contratos/main/dados/brutos/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+/// Data em que a base foi extraída. É fixa para o resultado não mudar com o dia em que o painel é aberto.
+expression DataBase = #date(2026, 11, 30) meta [IsParameterQuery=true, Type="Date", IsParameterQueryRequired=true]
+
+/// Política interna fictícia: a soma dos aditivos pode chegar a 25% do valor original.
+expression LimiteAditivo = 0.25 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+
+/// Lê um CSV no padrão brasileiro (separador ponto e vírgula, UTF-8) e promove o cabeçalho.
+expression fnLerCsv =
+		(arquivo as text) as table =>
+		let
+		    Conteudo = if Text.StartsWith(FonteDados, "http")
+		        then Web.Contents(FonteDados & arquivo)
+		        else File.Contents(FonteDados & arquivo),
+		    Csv = Csv.Document(Conteudo, [Delimiter = ";", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Cabecalho = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		    SemMarcaUtf8 = Table.TransformColumnNames(Cabecalho, each Text.Replace(_, "#(FEFF)", ""))
+		in
+		    SemMarcaUtf8
+
+/// Converte texto aaaa-mm-dd em data. Campo vazio vira nulo.
+expression fnDataIso =
+		(texto as nullable text) as nullable date =>
+		    if texto = null or texto = "" then null
+		    else Date.FromText(texto, [Format = "yyyy-MM-dd", Culture = "pt-BR"])
+
+/// Os 5 documentos exigidos e o prazo de validade adotado para cada um.
+expression TiposCertidao =
+		#table(type table [tipo_certidao = text, prazo_dias = Int64.Type], {
+		    {"CND Federal", 180}, {"CRF FGTS", 30}, {"CNDT Trabalhista", 180}, {"CND Estadual", 60}, {"CND Municipal", 90}})
+
+/// Cadastro com CNPJ padronizado e a coluna cod_principal, que une códigos diferentes do mesmo CNPJ.
+expression FornecedoresTratados =
+		let
+		    Fonte = fnLerCsv("fornecedores.csv"),
+		    // 1. CNPJ que perdeu pontuação e zeros à esquerda: volta a ter 14 dígitos e formato 00.000.000/0000-00
+		    CnpjFormatado = Table.TransformColumns(Fonte, {{"cnpj", each
+		        let d = Text.PadStart(Text.Select(_, {"0".."9"}), 14, "0")
+		        in Text.Middle(d, 0, 2) & "." & Text.Middle(d, 2, 3) & "." & Text.Middle(d, 5, 3) & "/" & Text.Middle(d, 8, 4) & "-" & Text.Middle(d, 12, 2), type text}}),
+		    // 2. O mesmo CNPJ com dois códigos é um fornecedor só: vale o código mais antigo (o menor)
+		    CodigoPorCnpj = Table.Group(CnpjFormatado, {"cnpj"}, {{"cod_principal", each List.Min([cod_fornecedor]), type text}}),
+		    Unido = Table.NestedJoin(CnpjFormatado, {"cnpj"}, CodigoPorCnpj, {"cnpj"}, "Principal", JoinKind.LeftOuter),
+		    ComPrincipal = Table.ExpandTableColumn(Unido, "Principal", {"cod_principal"})
+		in
+		    ComPrincipal
+
+/// Aditivos com tipos definidos e aprovador em branco identificado.
+expression AditivosTratados =
+		let
+		    Fonte = fnLerCsv("aditivos.csv"),
+		    Datas = Table.TransformColumns(Fonte, {{"data_assinatura", fnDataIso, type nullable date}, {"nova_data_fim", fnDataIso, type nullable date}}),
+		    Numeros = Table.TransformColumnTypes(Datas, {{"id_aditivo", Int64.Type}, {"numero_aditivo", Int64.Type}, {"valor_acrescimo", type number}}, "pt-BR"),
+		    // Aprovador em branco é uma falha de controle, então fica visível em vez de sumir
+		    Aprovador = Table.TransformColumns(Numeros, {{"aprovador", each if _ = null or _ = "" then "Não informado" else _, type text}})
+		in
+		    Aprovador
+
+/// Pagamentos sem repetição, com código, data e valor padronizados.
+expression PagamentosTratados =
+		let
+		    Fonte = fnLerCsv("pagamentos.csv"),
+		    // 1. A exportação repetiu algumas linhas inteiras
+		    SemDuplicatas = Table.Distinct(Fonte),
+		    // 2. Código do contrato com espaço no fim ou em minúsculas
+		    CodigoPadronizado = Table.TransformColumns(SemDuplicatas, {{"cod_contrato", each Text.Upper(Text.Trim(_)), type text}}),
+		    // 3. Datas em dois formatos: cada um é convertido pela sua própria regra
+		    DataConvertida = Table.TransformColumns(CodigoPadronizado, {{"data_pagamento", each if Text.Contains(_, "/")
+		        then Date.FromText(_, [Format = "dd/MM/yyyy", Culture = "pt-BR"])
+		        else fnDataIso(_), type date}}),
+		    // 4. Alguns valores vieram como texto, no formato R$ 1.234,56
+		    ValorSemSimbolo = Table.TransformColumns(DataConvertida, {{"valor_pago", each Text.Replace(Text.Replace(_, "R$ ", ""), ".", ""), type text}}),
+		    Tipos = Table.TransformColumnTypes(ValorSemSimbolo, {{"id_pagamento", Int64.Type}, {"valor_pago", type number}}, "pt-BR")
+		in
+		    Tipos
+
+/// Leitura pura do arquivo. Separada do tratamento porque o Power Query não deixa a mesma consulta ler um arquivo e juntar outras consultas.
+expression ContratosBrutos =
+		fnLerCsv("contratos.csv")
+
+/// Leitura pura do arquivo, pelo mesmo motivo de ContratosBrutos.
+expression CertidoesBrutas =
+		fnLerCsv("certidoes.csv")
+
+/// Contratos com fornecedor unificado, aditivos somados, prazo atual e total pago.
+expression ContratosTratados =
+		let
+		    Datas = Table.TransformColumns(ContratosBrutos, {{"data_assinatura", fnDataIso, type nullable date}, {"data_inicio", fnDataIso, type nullable date}, {"data_fim_original", fnDataIso, type nullable date}}),
+		    Valor = Table.TransformColumnTypes(Datas, {{"valor_original", type number}}, "pt-BR"),
+		    // 1. Troca o código duplicado do fornecedor pelo código principal
+		    UneFornecedor = Table.NestedJoin(Valor, {"cod_fornecedor"}, FornecedoresTratados, {"cod_fornecedor"}, "Forn", JoinKind.LeftOuter),
+		    ComPrincipal = Table.ExpandTableColumn(UneFornecedor, "Forn", {"cod_principal"}),
+		    SemCodigoAntigo = Table.RemoveColumns(ComPrincipal, {"cod_fornecedor"}),
+		    CodigoUnificado = Table.RenameColumns(SemCodigoAntigo, {{"cod_principal", "cod_fornecedor"}}),
+		    // 2. Soma dos aditivos e última data de término
+		    ResumoAditivos = Table.Group(AditivosTratados, {"cod_contrato"}, {
+		        {"acrescimo", each List.Sum([valor_acrescimo]), type number},
+		        {"novo_fim", each List.Max([nova_data_fim]), type nullable date}}),
+		    UneAditivos = Table.NestedJoin(CodigoUnificado, {"cod_contrato"}, ResumoAditivos, {"cod_contrato"}, "Adit", JoinKind.LeftOuter),
+		    ComAditivos = Table.ExpandTableColumn(UneAditivos, "Adit", {"acrescimo", "novo_fim"}),
+		    // 3. Total pago por contrato
+		    ResumoPagamentos = Table.Group(PagamentosTratados, {"cod_contrato"}, {{"valor_pago", each List.Sum([valor_pago]), type number}}),
+		    UnePagamentos = Table.NestedJoin(ComAditivos, {"cod_contrato"}, ResumoPagamentos, {"cod_contrato"}, "Pagto", JoinKind.LeftOuter),
+		    ComPagamentos = Table.ExpandTableColumn(UnePagamentos, "Pagto", {"valor_pago"}),
+		    // 4. Contrato sem aditivo ou sem pagamento fica com zero
+		    SemNulos = Table.ReplaceValue(ComPagamentos, null, 0, Replacer.ReplaceValue, {"acrescimo", "valor_pago"}),
+		    // 5. Sem aditivo de prazo, vale a data de término original
+		    FimAtual = Table.AddColumn(SemNulos, "fim_atual", each if [novo_fim] = null then [data_fim_original] else [novo_fim], type date)
+		in
+		    FimAtual
+
+/// Histórico de certidões com tipos padronizados e datas corrigidas.
+expression CertidoesTratadas =
+		let
+		    SemDuplicatas = Table.Distinct(CertidoesBrutas),
+		    // 1. O mesmo tipo aparecia escrito de jeitos diferentes
+		    TipoPadronizado = Table.TransformColumns(SemDuplicatas, {{"tipo_certidao", each
+		        if _ = "crf fgts" or _ = "FGTS" then "CRF FGTS"
+		        else if _ = "CND FEDERAL" then "CND Federal"
+		        else if _ = "CNDT" then "CNDT Trabalhista"
+		        else _, type text}}),
+		    Datas = Table.TransformColumns(TipoPadronizado, {{"data_emissao", fnDataIso, type nullable date}, {"data_validade", fnDataIso, type nullable date}}),
+		    // 2. Validade em branco: emissão + prazo do tipo
+		    UnePrazo = Table.NestedJoin(Datas, {"tipo_certidao"}, TiposCertidao, {"tipo_certidao"}, "Tipo", JoinKind.LeftOuter),
+		    ComPrazo = Table.ExpandTableColumn(UnePrazo, "Tipo", {"prazo_dias"}),
+		    ValidadeCompleta = Table.AddColumn(ComPrazo, "validade_completa", each if [data_validade] = null then Date.AddDays([data_emissao], [prazo_dias]) else [data_validade], type date),
+		    // 3. Validade antes da emissão: as datas foram digitadas em campos trocados
+		    Emissao = Table.AddColumn(ValidadeCompleta, "emissao", each if [validade_completa] < [data_emissao] then [validade_completa] else [data_emissao], type date),
+		    Validade = Table.AddColumn(Emissao, "validade", each if [validade_completa] < [data_emissao] then [data_emissao] else [validade_completa], type date),
+		    Colunas = Table.SelectColumns(Validade, {"id_certidao", "cod_fornecedor", "tipo_certidao", "emissao", "validade"}),
+		    Tipos = Table.TransformColumnTypes(Colunas, {{"id_certidao", Int64.Type}})
+		in
+		    Tipos

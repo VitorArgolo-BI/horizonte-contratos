@@ -1,0 +1,159 @@
+﻿id_aditivo;cod_contrato;numero_aditivo;tipo_aditivo;data_assinatura;valor_acrescimo;nova_data_fim;aprovador
+1;CT-2024-004;1;Prazo;2025-10-13;0,0;2025-12-27;Gerência de Suprimentos
+2;CT-2024-006;1;Prazo;2024-10-26;0,0;2025-03-07;Diretoria de Engenharia
+3;CT-2024-007;1;Prazo;2025-07-28;0,0;2025-10-14;Diretoria de Engenharia
+4;CT-2024-008;1;Prazo;2025-10-26;0,0;2026-04-16;
+5;CT-2024-016;1;Valor;2024-12-12;56972,06;;Diretoria de Engenharia
+6;CT-2024-016;2;Prazo e valor;2026-03-01;51060,42;2026-06-04;Diretoria de Engenharia
+7;CT-2024-016;3;Valor;2026-04-17;63216,55;;Gerência de Suprimentos
+8;CT-2024-016;4;Valor;2026-06-03;39812,31;;Gerência de Suprimentos
+9;CT-2024-017;1;Prazo e valor;2025-04-28;118281,45;2025-05-21;
+10;CT-2024-017;2;Valor;2025-07-22;226579,37;;Gerência de Suprimentos
+11;CT-2024-017;3;Valor;2025-09-18;118698,09;;Diretoria de Engenharia
+12;CT-2024-020;1;Prazo e valor;2025-10-09;23147,71;2026-01-18;Gerência de Suprimentos
+13;CT-2024-022;1;Prazo e valor;2025-08-12;36668,29;2025-12-03;Diretoria de Engenharia
+14;CT-2024-022;2;Prazo;2025-12-20;0,0;2026-04-02;Diretoria de Engenharia
+15;CT-2024-023;1;Valor;2024-11-07;3238,18;;Diretoria de Engenharia
+16;CT-2024-023;2;Prazo e valor;2026-05-08;8374,96;2026-09-18;Diretoria de Engenharia
+17;CT-2024-028;1;Prazo e valor;2025-09-18;40771,86;2025-11-26;Diretoria de Engenharia
+18;CT-2024-029;1;Prazo;2025-09-20;0,0;2026-01-24;Gerência de Suprimentos
+19;CT-2024-029;2;Valor;2025-11-13;29349,46;;Gerência de Suprimentos
+20;CT-2024-032;1;Valor;2025-02-23;35907,69;;Gerência de Suprimentos
+21;CT-2024-032;2;Prazo e valor;2025-06-01;33664,05;2025-09-15;
+22;CT-2024-032;3;Prazo e valor;2025-08-24;24034,64;2026-01-13;Diretoria de Engenharia
+23;CT-2024-034;1;Prazo e valor;2026-06-19;77397,86;2026-12-09;Diretoria de Engenharia
+24;CT-2024-034;2;Prazo e valor;2026-11-13;91316,96;2027-05-08;Gerência de Suprimentos
+25;CT-2024-038;1;Prazo e valor;2026-02-20;7678,22;2026-07-04;Diretoria de Engenharia
+26;CT-2024-040;1;Prazo e valor;2026-08-06;16032,95;2026-10-30;Gerência de Suprimentos
+27;CT-2024-040;2;Prazo;2026-10-24;0,0;2027-01-28;Diretoria de Engenharia
+28;CT-2025-042;1;Prazo e valor;2025-09-01;28778,95;2026-02-12;Diretoria de Engenharia
+29;CT-2025-044;1;Prazo;2025-10-10;0,0;2026-01-15;Diretoria de Engenharia
+30;CT-2025-046;1;Prazo e valor;2026-06-30;30295,96;2026-11-16;Diretoria de Engenharia
+31;CT-2025-047;1;Prazo;2025-09-01;0,0;2025-12-04;Diretoria de Engenharia
+32;CT-2025-051;1;Prazo e valor;2026-02-22;184457,32;2026-08-12;Diretoria de Engenharia
+33;CT-2025-052;1;Prazo;2025-08-09;0,0;2025-12-20;Diretoria de Engenharia
+34;CT-2025-052;2;Prazo;2026-01-16;0,0;2026-05-19;Diretoria de Engenharia
+35;CT-2025-054;1;Prazo e valor;2026-05-22;25814,89;2026-11-15;Gerência de Suprimentos
+36;CT-2025-054;2;Valor;2026-08-13;29277,51;;Gerência de Suprimentos
+37;CT-2025-054;3;Valor;2026-10-02;33252,74;;
+38;CT-2025-054;4;Prazo e valor;2026-10-28;43491,92;2027-02-13;
+39;CT-2025-056;1;Prazo;2026-06-09;0,0;2026-09-25;Gerência de Suprimentos
+40;CT-2025-058;1;Valor;2025-05-23;9524,9;;Gerência de Suprimentos
+41;CT-2025-059;1;Prazo;2026-04-24;0,0;2026-09-26;
+42;CT-2025-059;2;Prazo;2026-09-19;0,0;2026-11-25;Diretoria de Engenharia
+43;CT-2025-060;1;Prazo;2026-05-21;0,0;2026-07-30;Diretoria de Engenharia
+44;CT-2025-063;1;Prazo e valor;2025-11-03;34949,71;2026-02-08;Gerência de Suprimentos
+45;CT-2025-063;2;Prazo e valor;2026-01-22;56078,16;2026-04-09;Diretoria de Engenharia
+46;CT-2025-063;3;Prazo e valor;2026-05-05;53291,5;2026-06-08;Gerência de Suprimentos
+47;CT-2025-064;1;Valor;2025-06-19;16677,59;;Gerência de Suprimentos
+48;CT-2025-065;1;Valor;2025-05-12;117328,81;;Gerência de Suprimentos
+49;CT-2025-065;2;Valor;2025-07-20;141513,37;;Gerência de Suprimentos
+50;CT-2025-065;3;Prazo e valor;2025-09-18;119050,2;2026-02-24;Diretoria de Engenharia
+51;CT-2025-065;4;Prazo e valor;2026-01-31;158313,34;2026-07-24;Diretoria de Engenharia
+52;CT-2025-067;1;Prazo;2026-02-03;0,0;2026-06-23;Diretoria de Engenharia
+53;CT-2025-068;1;Prazo;2025-12-29;0,0;2026-05-08;Gerência de Suprimentos
+54;CT-2025-069;1;Valor;2025-05-29;3663,08;;
+55;CT-2025-070;1;Prazo;2026-03-07;0,0;2026-08-18;
+56;CT-2025-071;1;Prazo e valor;2026-06-11;87745,71;2026-08-21;Gerência de Suprimentos
+57;CT-2025-072;1;Prazo e valor;2026-07-10;157547,61;2026-11-12;Diretoria de Engenharia
+58;CT-2025-072;2;Valor;2026-09-11;147470,42;;
+59;CT-2025-072;3;Prazo e valor;2026-11-08;141453,63;2027-02-10;
+60;CT-2025-073;1;Prazo e valor;2026-07-22;52459,32;2026-10-15;
+61;CT-2025-073;2;Prazo;2026-10-22;0,0;2027-03-14;
+62;CT-2025-074;1;Prazo e valor;2026-10-22;5770,65;2027-02-14;Gerência de Suprimentos
+63;CT-2025-078;1;Prazo e valor;2026-04-12;58660,16;2026-09-07;
+64;CT-2025-078;2;Prazo e valor;2026-08-15;52984,98;2026-11-06;Diretoria de Engenharia
+65;CT-2025-078;3;Prazo e valor;2026-10-27;48424,2;2027-02-04;Gerência de Suprimentos
+66;CT-2025-079;1;Prazo;2025-12-20;0,0;2026-03-11;
+67;CT-2025-081;1;Valor;2025-07-19;69320,01;;Gerência de Suprimentos
+68;CT-2025-083;1;Prazo;2026-04-30;0,0;2026-09-13;Diretoria de Engenharia
+69;CT-2025-084;1;Prazo;2025-12-06;0,0;2026-02-18;
+70;CT-2025-084;2;Prazo;2026-02-06;0,0;2026-07-18;Gerência de Suprimentos
+71;CT-2025-085;1;Prazo;2026-07-15;0,0;2026-09-16;Diretoria de Engenharia
+72;CT-2025-085;2;Prazo;2026-09-09;0,0;2026-11-15;Gerência de Suprimentos
+73;CT-2025-086;1;Prazo;2026-03-13;0,0;2026-06-27;Diretoria de Engenharia
+74;CT-2025-086;2;Valor;2026-06-01;12436,65;;Gerência de Suprimentos
+75;CT-2025-087;1;Prazo;2026-04-11;0,0;2026-09-29;Gerência de Suprimentos
+76;CT-2025-087;2;Prazo e valor;2026-09-15;34613,84;2027-01-27;Gerência de Suprimentos
+77;CT-2025-089;1;Prazo;2026-02-13;0,0;2026-06-07;Gerência de Suprimentos
+78;CT-2025-090;1;Prazo;2026-11-24;0,0;2027-01-29;Gerência de Suprimentos
+79;CT-2025-091;1;Valor;2025-08-05;33764,93;;
+80;CT-2025-091;2;Valor;2025-09-09;32129,58;;
+81;CT-2025-091;3;Prazo e valor;2026-05-15;32677,43;2026-07-08;Diretoria de Engenharia
+82;CT-2025-091;4;Valor;2026-07-16;38996,17;;
+83;CT-2025-091;5;Valor;2026-10-07;39235,51;;Gerência de Suprimentos
+84;CT-2025-092;1;Valor;2025-08-05;54649,74;;Gerência de Suprimentos
+85;CT-2025-104;1;Prazo e valor;2026-03-30;24157,31;2026-08-05;Diretoria de Engenharia
+86;CT-2025-104;2;Valor;2026-06-09;44064,71;;Gerência de Suprimentos
+87;CT-2025-105;1;Prazo e valor;2025-12-29;87598,83;2026-04-15;Gerência de Suprimentos
+88;CT-2025-105;2;Prazo e valor;2026-03-17;66406,62;2026-07-14;Diretoria de Engenharia
+89;CT-2025-105;3;Prazo e valor;2026-07-09;109721,4;2026-09-12;Diretoria de Engenharia
+90;CT-2025-108;1;Valor;2025-10-02;29303,3;;Gerência de Suprimentos
+91;CT-2025-108;2;Valor;2025-12-21;37472,73;;Gerência de Suprimentos
+92;CT-2025-108;3;Prazo e valor;2026-11-24;56608,73;2027-03-11;
+93;CT-2025-109;1;Prazo e valor;2026-10-25;13994,88;2027-01-13;Diretoria de Engenharia
+94;CT-2025-112;1;Valor;2025-09-30;46401,76;;Diretoria de Engenharia
+95;CT-2025-112;2;Prazo e valor;2026-04-01;51174,83;2026-08-24;
+96;CT-2025-112;3;Valor;2026-06-20;45172,77;;
+97;CT-2025-112;4;Prazo e valor;2026-08-12;31268,02;2027-01-21;Gerência de Suprimentos
+98;CT-2025-118;1;Prazo;2026-04-15;0,0;2026-09-19;Diretoria de Engenharia
+99;CT-2025-128;1;Prazo e valor;2026-05-28;49395,02;2026-09-11;Diretoria de Engenharia
+100;CT-2025-128;2;Valor;2026-07-29;69726,85;;Diretoria de Engenharia
+101;CT-2025-128;3;Prazo e valor;2026-09-03;36888,21;2027-01-09;
+102;CT-2025-134;1;Valor;2026-01-11;73454,76;;
+103;CT-2025-134;2;Valor;2026-02-21;76030,43;;
+104;CT-2025-134;3;Valor;2026-04-22;79959,41;;Diretoria de Engenharia
+105;CT-2025-134;4;Valor;2026-07-02;70943,06;;Diretoria de Engenharia
+106;CT-2025-136;1;Prazo e valor;2026-09-20;12132,46;2026-12-05;Gerência de Suprimentos
+107;CT-2025-137;1;Prazo;2026-10-26;0,0;2027-04-09;
+108;CT-2025-138;1;Valor;2025-11-21;10358,26;;
+109;CT-2025-141;1;Prazo;2026-09-06;0,0;2027-01-01;Gerência de Suprimentos
+110;CT-2025-146;1;Prazo e valor;2026-06-11;23222,16;2026-09-17;Diretoria de Engenharia
+111;CT-2025-146;2;Valor;2026-08-03;34110,54;;Diretoria de Engenharia
+112;CT-2025-148;1;Prazo;2026-10-18;0,0;2027-01-26;Diretoria de Engenharia
+113;CT-2025-157;1;Prazo;2026-09-15;0,0;2026-10-29;Gerência de Suprimentos
+114;CT-2025-162;1;Valor;2026-02-16;29804,88;;Diretoria de Engenharia
+115;CT-2025-162;2;Valor;2026-04-15;36935,87;;Diretoria de Engenharia
+116;CT-2025-162;3;Prazo e valor;2026-07-05;36623,23;2026-09-16;Gerência de Suprimentos
+117;CT-2025-162;4;Valor;2026-09-20;41246,12;;Diretoria de Engenharia
+118;CT-2025-163;1;Valor;2026-03-01;42484,69;;Diretoria de Engenharia
+119;CT-2025-163;2;Prazo e valor;2026-09-27;38851,92;2027-01-17;Gerência de Suprimentos
+120;CT-2025-164;1;Valor;2026-03-07;9481,24;;Gerência de Suprimentos
+121;CT-2026-169;1;Valor;2026-04-27;17540,84;;Gerência de Suprimentos
+122;CT-2026-173;1;Prazo;2026-11-04;0,0;2027-01-06;Diretoria de Engenharia
+123;CT-2026-175;1;Valor;2026-04-13;8966,51;;
+124;CT-2026-175;2;Prazo e valor;2026-09-13;12039,39;2026-12-11;Diretoria de Engenharia
+125;CT-2026-177;1;Valor;2026-04-20;32211,49;;
+126;CT-2026-179;1;Valor;2026-05-22;6649,34;;Gerência de Suprimentos
+127;CT-2026-179;2;Valor;2026-07-13;8172,48;;Gerência de Suprimentos
+128;CT-2026-180;1;Valor;2026-04-30;20380,11;;Gerência de Suprimentos
+129;CT-2026-180;2;Valor;2026-07-23;16428,6;;Diretoria de Engenharia
+130;CT-2026-180;3;Valor;2026-09-21;15620,12;;
+131;CT-2026-180;4;Valor;2026-11-14;13562,03;;Diretoria de Engenharia
+132;CT-2026-184;1;Prazo;2026-09-22;0,0;2026-12-15;Gerência de Suprimentos
+133;CT-2026-185;1;Valor;2026-05-14;6876,67;;Diretoria de Engenharia
+134;CT-2026-185;2;Prazo e valor;2026-09-01;8081,16;2026-11-24;Diretoria de Engenharia
+135;CT-2026-185;3;Valor;2026-11-27;8687,79;;Diretoria de Engenharia
+136;CT-2026-186;1;Valor;2026-07-04;55328,68;;Gerência de Suprimentos
+137;CT-2026-186;2;Valor;2026-08-13;96306,54;;
+138;CT-2026-187;1;Prazo e valor;2026-09-10;30180,67;2027-02-28;Gerência de Suprimentos
+139;CT-2026-190;1;Prazo;2026-09-05;0,0;2027-01-24;Gerência de Suprimentos
+140;CT-2026-190;2;Valor;2026-10-13;48859,27;;Diretoria de Engenharia
+141;CT-2026-194;1;Valor;2026-07-06;17579,43;;
+142;CT-2026-195;1;Valor;2026-07-31;27769,31;;Gerência de Suprimentos
+143;CT-2026-196;1;Valor;2026-06-21;10028,72;;Diretoria de Engenharia
+144;CT-2026-199;1;Valor;2026-06-21;53684,08;;Gerência de Suprimentos
+145;CT-2026-207;1;Valor;2026-08-14;13107,49;;
+146;CT-2026-207;2;Valor;2026-11-07;13997,28;;
+147;CT-2026-210;1;Valor;2026-08-29;4881,59;;Diretoria de Engenharia
+148;CT-2026-212;1;Valor;2026-08-27;36861,65;;Gerência de Suprimentos
+149;CT-2026-212;2;Valor;2026-10-15;35127,81;;Diretoria de Engenharia
+150;CT-2026-212;3;Valor;2026-11-29;32843,11;;Diretoria de Engenharia
+151;CT-2026-213;1;Valor;2026-09-14;91455,13;;Gerência de Suprimentos
+152;CT-2026-218;1;Valor;2026-10-07;9074,64;;Gerência de Suprimentos
+153;CT-2026-219;1;Valor;2026-10-07;18868,24;;
+154;CT-2026-220;1;Valor;2026-09-01;57059,47;;Diretoria de Engenharia
+155;CT-2026-225;1;Valor;2026-10-22;23904,8;;Diretoria de Engenharia
+156;CT-2026-229;1;Valor;2026-11-23;50113,69;;Diretoria de Engenharia
+157;CT-2026-234;1;Valor;2026-10-30;16184,03;;Gerência de Suprimentos
+158;CT-2026-235;1;Valor;2026-11-08;38750,39;;Gerência de Suprimentos

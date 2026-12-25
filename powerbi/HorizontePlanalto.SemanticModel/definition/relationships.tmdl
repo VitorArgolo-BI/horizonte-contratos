@@ -1,0 +1,39 @@
+relationship 'Contratos por Fornecedor'
+	fromColumn: fContratos.'Código Fornecedor'
+	toColumn: dFornecedores.'Código Fornecedor'
+
+relationship 'Contratos por Obra'
+	fromColumn: fContratos.'Código Obra'
+	toColumn: dObras.'Código Obra'
+
+relationship 'Pagamentos por Fornecedor'
+	fromColumn: fPagamentos.'Código Fornecedor'
+	toColumn: dFornecedores.'Código Fornecedor'
+
+relationship 'Pagamentos por Obra'
+	fromColumn: fPagamentos.'Código Obra'
+	toColumn: dObras.'Código Obra'
+
+relationship 'Pagamentos por Data'
+	fromColumn: fPagamentos.Data
+	toColumn: dCalendario.Data
+
+relationship 'Aditivos por Fornecedor'
+	fromColumn: fAditivos.'Código Fornecedor'
+	toColumn: dFornecedores.'Código Fornecedor'
+
+relationship 'Aditivos por Obra'
+	fromColumn: fAditivos.'Código Obra'
+	toColumn: dObras.'Código Obra'
+
+relationship 'Aditivos por Data'
+	fromColumn: fAditivos.Data
+	toColumn: dCalendario.Data
+
+relationship 'Certidões por Fornecedor'
+	fromColumn: fCertidoes.'Código Fornecedor'
+	toColumn: dFornecedores.'Código Fornecedor'
+
+relationship 'Exigências por Fornecedor'
+	fromColumn: fExigencias.'Código Fornecedor'
+	toColumn: dFornecedores.'Código Fornecedor'

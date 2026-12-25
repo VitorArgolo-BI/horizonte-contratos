@@ -1,0 +1,7 @@
+# Estado local do Power BI Desktop (inclui o cache com os dados)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+__pycache__/
+.venv/
+~$*.xlsx

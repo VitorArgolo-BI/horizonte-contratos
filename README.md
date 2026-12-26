@@ -87,6 +87,8 @@ Os valores mostram exposição a risco, e não economia: o serviço pode ter sid
 
 As decisões de tratamento estão comentadas em [`scripts/montar_sqlite.py`](scripts/montar_sqlite.py) e nas etapas do Power Query.
 
+Uso IA como apoio para trazer eficiência, conferência e automatização para as minhas atividades na construção do código e do painel.
+
 ## Estrutura
 
 ```text

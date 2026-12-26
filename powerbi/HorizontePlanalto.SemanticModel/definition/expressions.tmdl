@@ -1,5 +1,5 @@
 /// Endereço dos CSVs: a pasta do GitHub ou uma pasta do computador, terminada em barra. Ex.: C:\Projetos\horizonte-contratos\dados\brutos\
-expression FonteDados = "https://raw.githubusercontent.com/VitorArgolo-BI/horizonte-contratos/main/dados/brutos/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression FonteDados = "https://raw.githubusercontent.com/vitorgargolo/horizonte-contratos/main/dados/brutos/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 
 /// Data em que a base foi extraída. É fixa para o resultado não mudar com o dia em que o painel é aberto.
 expression DataBase = #date(2026, 11, 30) meta [IsParameterQuery=true, Type="Date", IsParameterQueryRequired=true]

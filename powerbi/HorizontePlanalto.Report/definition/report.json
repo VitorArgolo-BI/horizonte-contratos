@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "HorizontePlanalto-9e4c1d70.json",
+      "name": "HorizontePlanalto-2d7b5e18.json",
       "reportVersionAtImport": {
         "visual": "2.11.0",
         "report": "3.4.0",
@@ -37,8 +37,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "HorizontePlanalto-9e4c1d70.json",
-          "path": "HorizontePlanalto-9e4c1d70.json",
+          "name": "HorizontePlanalto-2d7b5e18.json",
+          "path": "HorizontePlanalto-2d7b5e18.json",
           "type": "CustomTheme"
         },
         {
@@ -52,8 +52,8 @@
           "type": "Image"
         },
         {
-          "name": "fundo-aditivos-prazos-28690359622356.png",
-          "path": "fundo-aditivos-prazos-28690359622356.png",
+          "name": "fundo-aditivos-prazos-129686728321624.png",
+          "path": "fundo-aditivos-prazos-129686728321624.png",
           "type": "Image"
         },
         {

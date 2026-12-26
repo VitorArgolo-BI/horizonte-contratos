@@ -3,9 +3,9 @@
   "name": "e5567402269800f20ff6",
   "position": {
     "x": 856,
-    "y": 268,
+    "y": 266,
     "z": 14000,
-    "height": 20,
+    "height": 40,
     "width": 380,
     "tabOrder": 14000
   },
@@ -113,7 +113,14 @@
             "innerPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "0L"
+                  "Value": "30L"
+                }
+              }
+            },
+            "preferredCategoryWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }
@@ -123,6 +130,13 @@
       "valueAxis": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
             "showAxisTitle": {
               "expr": {
                 "Literal": {
@@ -145,13 +159,6 @@
                       "Value": "'#59636C'"
                     }
                   }
-                }
-              }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
                 }
               }
             },
@@ -255,6 +262,19 @@
         }
       ],
       "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
         {
           "properties": {
             "show": {

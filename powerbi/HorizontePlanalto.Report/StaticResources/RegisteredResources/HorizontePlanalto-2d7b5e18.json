@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/main/Report%20Theme%20JSON%20Schema/reportThemeSchema-2.153.json",
-  "name": "HorizontePlanalto-9e4c1d70.json",
+  "name": "HorizontePlanalto-2d7b5e18.json",
   "dataColors": [
     "#B5602F",
     "#5E7282",
@@ -21,7 +21,7 @@
   "textClasses": {
     "callout": {
       "fontSize": 28,
-      "fontFace": "Segoe UI Light",
+      "fontFace": "'Segoe UI Light', wf_segoe-ui_light, helvetica, arial, sans-serif",
       "color": "#1F2428"
     },
     "title": {

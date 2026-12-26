@@ -85,7 +85,7 @@ Os valores mostram exposição a risco, e não economia: o serviço pode ter sid
 - **Limite de 25% em aditivos** é política interna da empresa fictícia, inspirada no artigo 125 da Lei 14.133/2021, que vale para contratos públicos.
 - **Prioridade alta** é o fornecedor com cadastro irregular ou o contrato com duas pendências ou mais. Média é uma pendência.
 
-As decisões de tratamento estão comentadas em [`scripts/montar_sqlite.py`](scripts/montar_sqlite.py) e nas etapas do Power Query. Usei IA como apoio na construção do código e do painel.
+As decisões de tratamento estão comentadas em [`scripts/montar_sqlite.py`](scripts/montar_sqlite.py) e nas etapas do Power Query.
 
 ## Estrutura
 
